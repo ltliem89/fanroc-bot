@@ -20,6 +20,59 @@
 | 4 | **Vận hành (mô phỏng chạy thật)** | Chuỗi hút → truyền → tay → vào khu chạy trọn vẹn trong video mô phỏng; trong 180 s; không kẹt, không rơi bóng, không va chạm giữa các cơ cấu khi chạy | Brief từng mẫu (§A/B/C.5 timeline), luật V4 |
 | 5 | **Chất lượng mô hình 3D (tương tác + số liệu)** | Phân rã/lắp lại được, bấm từng mảnh xem đúng vật liệu + độ dày + kích thước, đúng tỉ lệ 1 unit = 1 mm, không xuyên nhau ở vị trí lắp ráp VÀ vị trí trung gian khi phân rã | `HUONG_DAN_GG_STUDIO.md` §2, bài học v2 (bbcheck báo giả) |
 
+## Thẩm định riêng cơ chế thu bóng và thả bóng (theo từng bot)
+
+Mỗi bot có cách thu và thả khác nhau nên hội đồng chấm thu và thả RIÊNG
+BIỆT: một bot có thể thu ĐẠT nhưng thả CHƯA ĐẠT (hoặc ngược lại). Lỗi P0 ở
+một trong hai khâu = bot CHƯA ĐẠT.
+
+### Mẫu A — Băng nghiêng + tay 2 bậc (Bot 1)
+
+- **Thu:** con lăn trước hút bóng → băng nghiêng 35–40° (Z40→280).
+- **Thả:** tay 2 bậc (2-DOF MG996R) gắp/thả bóng vào rãnh; TCS3200 + cửa
+  chuyển hướng, dừng-đọc 0,5 s.
+- **Điểm kiểm tra tương tác:** bóng chuyển con lăn→băng có kẹt không; bóng
+  có lăn ngược khi băng dừng không; tay gắp có trượt bóng Ø40 không; cửa
+  chuyển hướng có kẹt không.
+
+### Mẫu B — Vít tải đứng + tháp xoay (Bot 2)
+
+- **Thu:** hút bên hông → vít tải đứng Ø50 trong ống Ø56 đưa bóng lên Z~300.
+- **Thả:** tháp xoay ±180° + tay 1-DOF + cốc nhả; nắp lật + khay 2 ngăn
+  phân loại; TCS3200.
+- **Điểm kiểm tra tương tác:** bóng có kẹt trong ống vít không (khe hở
+  3 mm/bên); vít có làm xước bóng không; tháp xoay 180° có va khung không;
+  cốc nhả có rơi đúng rãnh không; bước lấy cờ đã có chưa.
+
+### Mẫu C — Hút gầm + băng ngang + tay thò thụt (Bot 3)
+
+- **Thu:** khe hút gầm 46 mm + con lăn Ø44 → băng ngang dạng đường đua Z=60.
+- **Thả:** tay thò thụt 3 đoạn (vươn tối đa 460 mm) + khớp nghiêng + kẹp
+  (gripper) đặt bóng vào rãnh/lỗ cờ; phân loại bằng phần mềm FIFO,
+  1 TCS3200.
+- **Điểm kiểm tra tương tác:** bóng có kẹt ở khe gầm không (R-C1); đọc màu
+  khi băng chạy có đúng không (R-C2); tay vươn xa có rung/lệch không; kẹp
+  có trượt bóng không; bóng có lăn khỏi băng khi rẽ không.
+
+## Khâu thẩm định tương tác thực tế (bắt buộc, không thay bằng đọc số liệu)
+
+Khâu này nằm trong bước 2 của quy trình, do chuyên viên mặt 4 chủ trì,
+các chuyên viên mặt 1–3 hỗ trợ đối chiếu số liệu.
+
+- Chuyên viên mặt 4 PHẢI chạy mô phỏng tương tác và xem bóng di chuyển thật
+  qua toàn bộ chuỗi thu → truyền → thả — không được chỉ đọc thông số tĩnh
+  hay xem video quay sẵn của studio.
+- Kiểm tra từng điểm chuyển tiếp (handoff) giữa hai cơ cấu: bóng có kẹt,
+  rơi, trượt không.
+- Kiểm tra va chạm động: các cơ cấu có va nhau khi đang chạy không (tay
+  quay, tháp xoay, băng chạy).
+- Kiểm tra độ chính xác thả: bóng rơi đúng rãnh mục tiêu không, có lăn ra
+  ngoài không.
+- Kiểm tra trong giới hạn 180 s: đủ thời gian cho chuỗi thu–thả không.
+- Nếu studio chưa giao mô phỏng chạy được (chỉ có mô hình tĩnh) → mặt 4
+  ghi CHƯA ĐẠT, ghi rõ "chưa có mô phỏng tương tác để thẩm định", không
+  chấm đậu dựa trên số liệu tĩnh.
+
 ## Thang lỗi và verdict
 
 - **P0 — chặn:** sai bộ số brief, vi phạm ràng buộc cứng, cơ cấu không chạy
