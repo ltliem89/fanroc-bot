@@ -7,8 +7,18 @@
   (Bot 1: fanroc-botclb, Bot 2: fanroc-bot2, Bot 3: fanroc-bot), đối chiếu
   brief `docs/concepts_3_mau.md` (§A/B/C + §7) và ràng buộc
   `docs/HUONG_DAN_GG_STUDIO.md`.
-- **Trạng thái:** đã thành lập, chờ lần giao đầu tiên của studio (hiện cả 3
-  repo mới chỉ có khung dự án, chưa có mô hình robot nào).
+- **Trạng thái:** đã thành lập; vòng 1 đã thẩm định Bot 1 và Bot 2 ngày
+  01/12/2026 (cả 2 CHƯA ĐẠT), Bot 3 đang build, chờ vòng 2.
+
+## Quy tắc tên bot trong lệnh cải tiến (ông chủ dặn 01/12/2026)
+
+- Mỗi file lệnh cải tiến PHẢI ghi rõ tên bot: tên app trong Studio + repo +
+  tài khoản Studio + mẫu (A/B/C) mà bot đó làm.
+- Trước khi phát lệnh cải tiến, Mi na phải đối chiếu tên bot trong lệnh với
+  đúng app/repo/tài khoản đã kiểm tra. Nếu tên không khớp, hoặc nghi nhầm
+  bot (ví dụ mẫu gán cho bot chưa được ông chủ xác nhận), thì DỪNG LẠI,
+  phản hồi xin phép ông chủ trước — không được cải tiến khi chưa rõ đúng bot.
+- Quy tắc này áp dụng cho cả 3 bot, mọi vòng sau.
 
 ## 5 mặt thẩm định (mỗi mặt 1 chuyên viên độc lập)
 
