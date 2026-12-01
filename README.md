@@ -4,6 +4,10 @@ Thiết kế robot thật cho bảng Robotics, giải FANROC 2026–2027 (luật
 chủ đề CYAN FLAMES – THANH HỎA), để học sinh tự chế tạo từ tấm Formex/mica
 cắt laser và chi tiết in 3D PETG. Chỉ mua bộ mạch ThingBot và động cơ TT vàng.
 
+Mô phỏng hiện tại trên repo: `index.html` là mô hình 3D bản v3 (đang kiểm
+chứng, CHƯA ĐẠT — không chế tạo theo). Hướng dẫn cho GG Studio:
+`docs/HUONG_DAN_GG_STUDIO.md`.
+
 ## Cấu hình
 
 - **Cấu hình A (khuyến nghị): súng + leo** — điểm nhiệm vụ tối đa 340
@@ -62,6 +66,12 @@ sau đó `vercel --prod` để triển khai bản production.
   GG Studio; Mi na chỉ kiểm soát ý tưởng — làm 3 mẫu thiết kế khác nhau
   lấy bóng bằng hệ thống truyền + cánh tay servo đưa bóng vào khu. 3 mẫu
   + không gian quản lý sẽ đưa lên repo này sau.
+- **Mô phỏng hiện tại (1/12):** `index.html` là mô hình 3D bản v3 (đang kiểm
+  chứng, CHƯA ĐẠT, bbcheck FAIL 59 vi phạm); tài liệu v3:
+  `docs/report_v3.md`, `docs/3d-model-spec_v3.md`.
+- **Hướng dẫn cho GG Studio:** `docs/HUONG_DAN_GG_STUDIO.md` — studio vẽ
+  3 mẫu mới theo brief (brief từng mẫu trong `docs/concepts_3_mau.md`
+  sắp bổ sung).
 - **V-1:** kích thước mạch ThingBot chưa có ở bất kỳ nguồn công khai nào —
   gá mạch giữ dạng rãnh điều chỉnh; liên hệ ThingEdu 037 212 1543 /
   anh.vungoc@rogo.com.vn để xin bản vẽ hoặc file STEP.
