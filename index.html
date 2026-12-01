@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>FANROC Thiết kế Robot — Maker Hút – Súng v2 (Súng + Leo)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4f5f2; --panel:#ffffff; --panel2:#eceee9; --ink:#1c2321; --ink2:#4a5550;
+        --line:#d4d9d2; --accent:#c2410c; --accent-ink:#9a3409; --steel:#175d8a; --steel-bg:#e3eef5;
+        --ok:#1e7a3c; --warn-bg:#fdf3e3; --warn-line:#e8c98a; --warn-ink:#7a5410;
+        --mono:'IBM Plex Mono',ui-monospace,monospace;
+        --sans:'Be Vietnam Pro',system-ui,sans-serif;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#12161a; --panel:#1a2026; --panel2:#222a31; --ink:#e8ecea; --ink2:#a7b3ad;
+          --line:#333d45; --accent:#f0762e; --accent-ink:#f59a5f; --steel:#6db3dd; --steel-bg:#1d2f3d;
+          --ok:#5cc97e; --warn-bg:#33290f; --warn-line:#6b5518; --warn-ink:#eec26a;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+      button,[role="button"],select,summary{min-height:2.5rem}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+      a{color:var(--steel)}
+      .mono{font-family:var(--mono)}
+
+      header.hero{padding:34px 0 8px}
+      .hero-tag{display:inline-block;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);border:1.5px solid var(--accent);padding:5px 12px;border-radius:3px}
+      h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.12;margin:16px 0 6px;font-weight:800}
+      h1 .thin{font-weight:500;color:var(--ink2)}
+      .hero-sub{font-size:1.06rem;color:var(--ink2);max-width:46rem;margin:0 0 20px}
+      .spec-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 10px}
+      @media(min-width:760px){.spec-strip{grid-template-columns:repeat(5,1fr)}}
+      .spec{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:12px 14px;border-radius:4px}
+      .spec b{display:block;font-family:var(--mono);font-size:1.12rem;font-weight:600;line-height:1.25}
+      .spec span{font-size:.82rem;color:var(--ink2)}
+      nav.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+      nav.chips a{display:inline-flex;align-items:center;min-height:2.5rem;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500}
+      nav.chips a:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+      section{margin-top:44px}
+      h2{font-size:1.55rem;font-weight:800;margin:0 0 4px;line-height:1.25}
+      h2 .no{font-family:var(--mono);color:var(--accent);font-weight:600;margin-right:.45em}
+      .sec-lead{color:var(--ink2);margin:0 0 18px;max-width:52rem}
+      h3{font-size:1.12rem;font-weight:700;margin:26px 0 8px}
+      .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+      .grid2{display:grid;gap:16px}
+      @media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+      .note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:6px;padding:14px 16px;color:var(--warn-ink);font-size:.95rem}
+      .note b{color:inherit}
+      .steel-note{background:var(--steel-bg);border-radius:6px;padding:14px 16px;font-size:.95rem}
+      ul.tight{margin:6px 0;padding-left:1.25em}
+      ul.tight li{margin:4px 0}
+      p{margin:8px 0}
+
+      figure.diagram{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+      figure.diagram svg{width:100%;height:auto;display:block}
+      figcaption{font-size:.86rem;color:var(--ink2);margin-top:10px}
+      .svg-ink{stroke:var(--ink);fill:none;stroke-width:2}
+      .svg-thin{stroke:var(--ink2);fill:none;stroke-width:1.2}
+      .svg-fill{fill:var(--panel2);stroke:var(--ink);stroke-width:2}
+      .svg-acc{fill:var(--accent);stroke:none}
+      .svg-acc-line{stroke:var(--accent);fill:none;stroke-width:2.4}
+      .svg-steel{stroke:var(--steel);fill:none;stroke-width:2}
+      .svg-txt{font-family:var(--mono);font-size:15px;fill:var(--ink)}
+      .svg-txt-sm{font-family:var(--mono);font-size:12.5px;fill:var(--ink2)}
+      .svg-txt-acc{font-family:var(--mono);font-size:13px;fill:var(--accent-ink);font-weight:600}
+      .svg-ball{fill:#e8871e;stroke:#9a5410;stroke-width:1.5}
+      .svg-ball-g{fill:#4caf6d;stroke:#2c6e44;stroke-width:1.5}
+
+      .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+      table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:560px}
+      th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+      thead th{background:var(--panel2);font-weight:700;font-size:.85rem}
+      tbody tr:last-child td{border-bottom:none}
+      td.code,th.code{font-family:var(--mono);font-weight:600;white-space:nowrap}
+      td.num,th.num{font-family:var(--mono);white-space:nowrap}
+      .thick{display:inline-block;font-family:var(--mono);font-weight:600;background:var(--steel-bg);color:var(--steel);border-radius:3px;padding:1px 8px;white-space:nowrap}
+      .ok{color:var(--ok);font-weight:600;white-space:nowrap}
+      tr.rec td{background:var(--steel-bg)}
+
+      .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+      .tabs button{font-family:var(--sans);font-size:.95rem;font-weight:600;padding:8px 18px;border-radius:4px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+      .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      .tabpane{display:none}
+      .tabpane.on{display:block}
+
+      .plate-layout{display:grid;gap:16px}
+      @media(min-width:860px){.plate-layout{grid-template-columns:340px 1fr}}
+      .plate-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+      @media(min-width:860px){.plate-btns{grid-template-columns:repeat(3,1fr)}}
+      .plate-btns button{font-family:var(--mono);font-weight:600;font-size:.88rem;padding:10px 4px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+      .plate-btns button[aria-pressed="true"]{background:var(--steel);border-color:var(--steel);color:#fff}
+      #plateSvgBox{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+      #plateSvgBox svg{width:100%;height:auto;display:block;max-height:430px}
+      .plate-meta{font-size:.93rem}
+      .plate-meta .dim{font-family:var(--mono);font-size:1.05rem;font-weight:600}
+
+      ol.steps{counter-reset:st;list-style:none;margin:0;padding:0}
+      ol.steps li{counter-increment:st;position:relative;padding:10px 0 10px 52px;border-bottom:1px dashed var(--line)}
+      ol.steps li:last-child{border-bottom:none}
+      ol.steps li::before{content:counter(st);position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--mono);font-weight:600;display:flex;align-items:center;justify-content:center}
+      ul.check{list-style:none;margin:0;padding:0}
+      ul.check li{padding:8px 0 8px 34px;position:relative;border-bottom:1px dashed var(--line)}
+      ul.check li:last-child{border-bottom:none}
+      ul.check li::before{content:"";position:absolute;left:2px;top:11px;width:17px;height:17px;border:2px solid var(--steel);border-radius:3px}
+
+      .cost-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+      .cost-row .bar{grid-column:1/-1;height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
+      .cost-row .bar i{display:block;height:100%;background:var(--accent)}
+      .cost-row .amt{font-family:var(--mono);font-weight:600;white-space:nowrap}
+      .total-box{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;background:var(--panel);border:2px solid var(--accent);border-radius:6px;padding:16px 18px;margin-top:16px}
+      .total-box b{font-family:var(--mono);font-size:1.5rem;color:var(--accent-ink)}
+
+      @media (max-width:680px){
+        table{min-width:0;font-size:.84rem}
+        th,td{padding:7px 8px}
+        td.num,th.num,td.code,th.code{white-space:normal}
+        .thick{white-space:normal}
+        #pane-laser th,#pane-laser td{padding:6px 5px}
+      }
+
+      #mo-phong-3d{scroll-margin-top:16px}
+      .sim-layout{display:grid;gap:16px;margin:14px 0 22px}
+      @media(min-width:920px){.sim-layout{grid-template-columns:1fr 330px}}
+      .sim-stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;height:400px;overflow:hidden}
+      @media(min-width:920px){.sim-stage{height:564px}}
+      .sim-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+      .sim-stage canvas:active{cursor:grabbing}
+      .sim-fallback{position:absolute;inset:0;align-items:center;justify-content:center;padding:22px;text-align:center;color:var(--ink2);font-size:.95rem}
+      .sim-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+      .sim-ctl{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+      .sim-ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:.95rem;font-weight:600}
+      .sim-ctl label .mono{color:var(--accent-ink)}
+      .sim-ctl input[type="range"]{width:100%;height:2.5rem;accent-color:var(--accent);cursor:pointer}
+      .sim-ctl select{width:100%;font-family:var(--sans);font-size:.93rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);margin-top:10px}
+      .sim-btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+      .sbtn{font-family:var(--sans);font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:4px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+      .sbtn[aria-pressed="true"]{background:var(--steel);border-color:var(--steel);color:#fff}
+      .sim-hint{font-size:.85rem;color:var(--ink2);margin:10px 0 0}
+      .sim-info{font-size:.93rem}
+      .sim-info .dim{font-family:var(--mono);font-size:1.0rem;font-weight:600;line-height:1.35}
+      .sim-info .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+      .sim-info .row span:first-child{color:var(--ink2);flex-shrink:0}
+      .sim-info .row b{text-align:right;font-weight:600}
+      .sim-tip{position:absolute;z-index:6;pointer-events:none;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:.8rem;font-weight:600;padding:4px 9px;border-radius:3px;opacity:0;transition:opacity .12s ease;white-space:nowrap}
+      .sim-legend{position:absolute;left:10px;bottom:10px;z-index:5;display:flex;flex-wrap:wrap;gap:3px 12px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:.74rem;color:var(--ink2);opacity:.94;pointer-events:none;max-width:calc(100% - 20px)}
+      .sim-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.18)}
+
+      footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:var(--ink2);font-size:.9rem}
+      .kbd{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:0 6px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <span class="hero-tag">FANROC 2026–2027 · Bảng Robotics · Bản thiết kế v2 — cấu hình A</span>
+        <h1>Maker Hút – Súng + Module Leo <span class="thin">— bản v2 chốt: súng bắn Chữa Cháy, máng thả bóng xanh, tay cờ ray 3 tầng, tời leo xà</span></h1>
+        <p class="hero-sub">Bản v2 sửa toàn bộ 12 lỗi P0 của bản đánh giá độc lập và chốt <b>cấu hình A (súng + leo đầy đủ)</b>: khung Formex 10&nbsp;mm cắt CNC + mica 5&nbsp;mm cắt laser + in 3D PETG, mô hình 3D gồm <b>82 mảnh chính + 25 mảnh nhỏ</b> đã kiểm chứng hộp bao — 0 cặp chồng lấn khi lắp ráp, 0 cặp dưới 20&nbsp;mm khi phân rã 100%.</p>
+        <div class="spec-strip">
+          <div class="spec"><b>292 × 296,9 × 450</b><span>mm — kích thước xuất phát (rộng × dài × cao), vừa khung luật R01 300 × 300 × 850; dài đo tới mép ống nòng ở góc cất 75°</span></div>
+          <div class="spec"><b>3,08 kg · CoG (118, 184, 129)</b><span>khối lượng cấu hình A và trọng tâm — cơ sở cho mọi tính toán lực kéo, tời leo, chống lật</span></div>
+          <div class="spec"><b>544 điểm tối đa</b><span>điểm nhiệm vụ 340 (bóng 300 + cờ 40) × hệ số leo 1,60 — điểm trận thận trọng 459 (×1,35)</span></div>
+          <div class="spec"><b>4 TT + 5 servo</b><span>đúng giới hạn RE02: M4 làm tời leo; servo 3× MG996R + 2× SG90; 1 mạch ThingBot, tay PS2</span></div>
+          <div class="spec"><b>≈ 4.968.000 ₫</b><span>tổng toàn dự án gồm bộ KIT ThingBot 2.999.000 ₫; vật tư ngoài KIT ≈ 1.969.000 ₫ (mục 8)</span></div>
+        </div>
+        <nav class="chips" aria-label="Mục lục">
+          <a href="#tong-the">1 · Tổng thể &amp; điểm số</a>
+          <a href="#mo-phong-3d">Mô phỏng 3D · Phân rã</a>
+          <a href="#phan-ra">2 · Phân rã từng mảnh</a>
+          <a href="#ban-ve">3 · Bản vẽ cắt</a>
+          <a href="#dong-co">4 · Động cơ &amp; servo</a>
+          <a href="#sung">5 · Súng · máng · cờ</a>
+          <a href="#leo">6 · Module leo xà</a>
+          <a href="#lap-rap">7 · Lắp ráp &amp; kiểm chứng</a>
+          <a href="#vat-tu">8 · Vật tư &amp; chi phí</a>
+        </nav>
+      </header>
+
+      <!-- ============ 1. TỔNG THỂ ============ -->
+      <section id="tong-the">
+        <h2><span class="no">1</span>Tổng thể — thiết kế để thắng theo thể lệ V4</h2>
+        <p class="sec-lead">Robot 2 bánh chủ động (vi sai) + caster trước. Con lăn hút bóng vào khay 2 ngăn, cảm biến màu TCS3200 đọc từng bóng và phần mềm giữ hàng đợi màu (FIFO): bóng cam bắn bằng súng vào Khu Chữa Cháy, bóng xanh thả bằng máng trượt lên Rãnh 1–2 và bắn dốc 75° lên Rãnh 3, cờ cắm bằng tay đòn trượt 3 tầng, cuối trận tời M4 leo xà lấy hệ số nhân.</p>
+
+        <div class="grid2">
+          <figure class="diagram">
+            <svg viewBox="0 0 520 700" role="img" aria-label="Sơ đồ mặt bên robot v2: nòng súng ở góc cất 75 độ, cột leo phía sau, ray cờ 3 tầng trên cao">
+              <line x1="10" y1="640" x2="500" y2="640" class="svg-thin"/>
+              <rect x="60" y="490" width="400" height="140" class="svg-fill" rx="4"/>
+              <rect x="60" y="612" width="400" height="18" class="svg-acc" opacity="0.85"/>
+              <circle cx="352" cy="600" r="44" class="svg-fill"/>
+              <circle cx="352" cy="600" r="11" class="svg-thin"/>
+              <circle cx="150" cy="618" r="20" class="svg-fill"/>
+              <circle cx="86" cy="556" r="27" class="svg-steel" stroke-width="3"/>
+              <circle cx="170" cy="540" r="26" class="svg-ball"/>
+              <circle cx="222" cy="540" r="26" class="svg-ball-g"/>
+              <!-- climb column rear -->
+              <rect x="408" y="330" width="34" height="162" class="svg-fill"/>
+              <rect x="416" y="282" width="18" height="60" class="svg-thin"/>
+              <!-- barrel at 75 degrees: pivot (300,470) -->
+              <g transform="rotate(-75 300 470)">
+                <rect x="272" y="452" width="52" height="168" class="svg-fill" rx="8" transform="rotate(90 298 536)"/>
+              </g>
+              <line x1="300" y1="470" x2="300" y2="300" class="svg-acc-line" stroke-dasharray="7 5"/>
+              <circle cx="300" cy="470" r="6" class="svg-acc"/>
+              <!-- flag rail + flag -->
+              <rect x="238" y="252" width="150" height="10" class="svg-fill"/>
+              <rect x="330" y="262" width="10" height="60" class="svg-steel" stroke-width="3"/>
+              <line x1="335" y1="130" x2="335" y2="262" class="svg-thin"/>
+              <rect x="335" y="130" width="80" height="54" fill="var(--accent)" opacity="0.9"/>
+              <line x1="60" y1="668" x2="452" y2="668" class="svg-acc-line"/>
+              <text x="256" y="690" text-anchor="middle" class="svg-txt-acc">dài tổng xuất phát 296,9 mm (tới mép đuôi nòng)</text>
+              <text x="86" y="512" class="svg-txt-sm">con lăn Ø44</text>
+              <text x="150" y="486" class="svg-txt-sm">khay 2 ngăn · bóng tâm Z=125</text>
+              <text x="330" y="560" class="svg-txt-sm">bánh Ø65 ngoài vách</text>
+              <text x="120" y="330" class="svg-txt-sm">nòng Ø50 × 160 · cất 75°</text>
+              <text x="120" y="238" class="svg-txt-sm">ray cờ 3 tầng · hành trình 235</text>
+              <text x="392" y="262" class="svg-txt-sm">cột leo</text>
+            </svg>
+            <figcaption><b>Mặt bên (sơ đồ).</b> Trước ở bên trái. Nòng súng chốt tại (Y=265, Z=120), góc cất <b>75°</b> — ở 45° mép đuôi nòng lòi tới 303,9 mm, vi phạm R01; ở 75° đuôi nòng tới Y=296,9 mm, còn biên 3,1 mm. Đỉnh cờ khi cất Z=450 mm. Cột leo phía sau (X 176–230) thu gọn cao 375 mm, vươn lên 665 mm khi leo.</figcaption>
+          </figure>
+
+          <figure class="diagram">
+            <svg viewBox="0 0 470 580" role="img" aria-label="Sơ đồ mặt trên robot v2: khay 2 ngăn cam và xanh, khe hở nắp 70 mm cho nòng, cột leo góc sau phải">
+              <rect x="55" y="30" width="384" height="480" class="svg-fill" rx="6"/>
+              <rect x="75" y="38" width="344" height="30" class="svg-steel" stroke-width="3"/>
+              <line x1="247" y1="80" x2="247" y2="330" class="svg-thin" stroke-dasharray="6 5"/>
+              <circle cx="150" cy="215" r="30" class="svg-ball"/>
+              <circle cx="150" cy="278" r="30" class="svg-ball"/>
+              <circle cx="330" cy="215" r="30" class="svg-ball-g"/>
+              <circle cx="330" cy="278" r="30" class="svg-ball-g"/>
+              <rect x="196" y="356" width="102" height="128" class="svg-thin" stroke-dasharray="8 5"/>
+              <rect x="368" y="420" width="56" height="72" class="svg-thin"/>
+              <rect x="31" y="368" width="24" height="72" class="svg-fill" rx="10"/>
+              <rect x="439" y="368" width="24" height="72" class="svg-fill" rx="10"/>
+              <line x1="29" y1="540" x2="463" y2="540" class="svg-acc-line"/>
+              <text x="247" y="566" text-anchor="middle" class="svg-txt-acc">rộng tổng thực 292 mm (bánh tâm X = −13 / 253)</text>
+              <text x="247" y="24" text-anchor="middle" class="svg-txt-sm">▲ TRƯỚC — cửa hút 196 × 50</text>
+              <text x="140" y="160" text-anchor="middle" class="svg-txt-sm">ngăn cam P06a</text>
+              <text x="345" y="160" text-anchor="middle" class="svg-txt-sm">ngăn xanh P06b</text>
+              <text x="247" y="345" text-anchor="middle" class="svg-txt-sm">khe nắp 70 mm cho nòng đi qua (X 90–160)</text>
+              <text x="247" y="425" text-anchor="middle" class="svg-txt-sm">mạch ThingBot đặt thấp trên đế (tấm gá P13)</text>
+              <text x="392" y="512" text-anchor="middle" class="svg-txt-sm">cột leo R04</text>
+            </svg>
+            <figcaption><b>Mặt trên (sơ đồ).</b> Hệ tọa độ dùng trong toàn bộ bản thiết kế: <span class="mono">X</span> = chiều rộng 0–240 (mép ngoài 2 vách), <span class="mono">Y</span> = chiều dài 0–295 (0 = mặt trước), <span class="mono">Z</span> = chiều cao từ mặt sàn. Bánh chủ động nằm <b>ngoài vách</b> (tâm X=−13/253) nên rộng tổng thực là 292 mm; đế P01 rút còn 220 × 275 nằm giữa 2 vách.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Bảng điểm luật V4 — mỗi cơ cấu kiếm điểm ở đâu</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Hạng mục</th><th>Điểm</th><th>Cơ cấu của robot này</th></tr></thead>
+            <tbody>
+              <tr><td>Bóng cam vào Khu Chữa Cháy</td><td class="num">5đ/quả</td><td>Súng bắn phẳng 30°, nấc N2/N3 — đứng cách mép ô 0,45–0,55 m</td></tr>
+              <tr><td>Bóng xanh vào Rãnh 1 / 2 / 3</td><td class="num">5 / 10 / 15đ/quả</td><td>Máng trượt R02 (Rãnh 1–2) + súng bắn dốc 75° (Rãnh 3, 1–2 quả)</td></tr>
+              <tr><td>Cắm cờ trên đỉnh núi</td><td class="num">20đ (40đ nếu đủ 3 rãnh có bóng)</td><td>Tay đòn ray 3 tầng 235 mm + côn dẫn trên đế cờ + que dò lỗ Q39 — <b>có điều kiện, xem cảnh báo ở mục 5</b></td></tr>
+              <tr><td>Bóng sai vị trí</td><td class="num">−3đ/quả</td><td>Tránh bằng cảm biến màu + hàng đợi FIFO: không bắn nhầm màu</td></tr>
+              <tr><td>Leo xà: chạm xà / treo Khu Đất / treo Khu Nước</td><td class="num">+0,05 / +0,10 / +0,20 mỗi robot</td><td>Tời M4 + cột 2 tầng: tự treo Khu Đất (+0,10); sang Khu Nước nhờ robot liên minh đẩy (luật cho phép)</td></tr>
+              <tr><td>Điểm trận</td><td class="num">⌈điểm nhiệm vụ × hệ số⌉</td><td>Hệ số = 1,0 + tổng đóng góp 4 robot, tối đa ×1,8; 4 đội cùng hưởng</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>So sánh 3 cấu hình — vì sao chốt cấu hình A</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th></th><th>(A) Súng + leo — KHUYẾN NGHỊ</th><th>(B) Chỉ súng</th><th>(C) Chỉ leo</th></tr></thead>
+            <tbody>
+              <tr><td>Điểm nhiệm vụ (liên minh)/trận</td><td class="num"><b>340</b> (bóng 300 + cờ 40)</td><td class="num">360 (bóng 320 + cờ 40)</td><td class="num">300 (bóng 260 + cờ 40)</td></tr>
+              <tr><td>Hệ số nhân giả định</td><td class="num">×1,60</td><td class="num">×1,00</td><td class="num">×1,80</td></tr>
+              <tr class="rec"><td><b>Điểm trận tối đa</b></td><td class="num"><b>544</b></td><td class="num">360</td><td class="num">540</td></tr>
+              <tr><td>Điểm trận thận trọng</td><td class="num">459 (×1,35)</td><td class="num">360</td><td class="num">480 (×1,60)</td></tr>
+              <tr><td>Khối lượng robot</td><td class="num">3,08 kg</td><td class="num">2,73 kg</td><td class="num">2,95 kg</td></tr>
+              <tr><td>Rủi ro chính</td><td>Tời/cột leo kẹt → mất ~40 s + leo 0đ, vẫn còn 340đ bóng ×1,0+</td><td>Mất toàn bộ hệ số nhân; thua tiêu chí phụ xếp hạng 1 (Tổng hệ số nhân)</td><td>Mất Rãnh 3 + tầm bắn xa; bóng cam lăn bằng máng dễ ra khỏi ô 600 mm không thành chắn</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="steel-note" style="margin-top:12px"><b>Lý do chốt A:</b> điểm tối đa cao nhất (544) và điểm thận trọng (459) vẫn vượt xa B (360). Nếu leo hỏng hoàn toàn, A suy biến thành B nhưng vẫn giữ 340đ bóng — A bao phủ B trong trường hợp xấu nhất. Dù chọn cấu hình nào, khung gầm vẫn chừa sẵn vùng leo <span class="mono">X 185–225, Y 258–282, Z 45–365</span> và 6 lỗ bắt (4 trên đế P01 + 2 trên vách P03) để lắp module leo sau.</p>
+
+        <h3>Đối chiếu nhanh với luật thi đấu (V4)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Quy định</th><th>Yêu cầu</th><th>Thiết kế v2</th></tr></thead>
+            <tbody>
+              <tr><td class="code">R01</td><td>Xuất phát gọn trong 300 × 300 × 850 mm (không tính cờ); mở rộng khi thi đấu chỉ 1 chiều tới 500 mm</td><td>292 × 296,9 × 450 mm khi xuất phát; tay cờ vươn 498 mm, máng vươn 485 mm — không vươn cùng lúc <span class="ok">✓</span></td></tr>
+              <tr><td class="code">R05</td><td>Cấm chi tiết gây hại, cạnh sắc, chất lỏng/khí, thủy lực, lửa/nhiệt</td><td>Không có; mọi mép tấm bo R5, miệng nòng mài nhẵn <span class="ok">✓</span></td></tr>
+              <tr><td class="code">RC01</td><td>Được dùng nhựa, gỗ, mica, kim loại, in 3D, cắt laser/CNC. Cấm chi tiết kit LEGO, VEX, REV…</td><td>Chỉ Formex, mica, PETG in 3D, thép, PVC <span class="ok">✓</span></td></tr>
+              <tr><td class="code">RC04</td><td>Cấm lò xo/dây thun/khí nén để bật, phóng ROBOT lên xà</td><td>Lò xo duy nhất chỉ bắn BÓNG; leo bằng động cơ + cáp + chốt hãm trọng lực (không lò xo) <span class="ok">✓</span></td></tr>
+              <tr><td class="code">RE01</td><td>Đúng 02 cell Li-ion 18650 nối tiếp, cố định chắc, không hàn dây trực tiếp vào pin</td><td>Khay pin thương mại bắt vít trên tấm P14 + dây zip <span class="ok">✓</span></td></tr>
+              <tr><td class="code">RE02</td><td>Tối đa 01 mạch ThingBot, 01 tay PS2, 04 động cơ DC TT, 05 servo</td><td>Đúng 4 TT + 5 servo (3 MG996R + 2 SG90) — mục 4 <span class="ok">✓</span></td></tr>
+              <tr><td class="code">RE03</td><td>Động cơ/cảm biến/pin nối trực tiếp vào ThingBot, không qua driver/tăng áp/hạ áp</td><td>Đúng; không thêm phần cứng nguồn nào <span class="ok">✓</span></td></tr>
+              <tr><td class="code">RE04</td><td>Chỉ điều khiển bằng tay cầm PS2; cấm camera/AI/Bluetooth/Wi-Fi/điện thoại</td><td>Chỉ PS2; cảm biến màu chỉ phân loại bóng, không phải camera <span class="ok">✓</span></td></tr>
+              <tr><td class="code">R10</td><td>Lấy bóng ra khỏi robot được sau trận mà không cần cấp nguồn</td><td>Nắp khay P07B mở tay ≤ 5 s (bản lề + chốt gài), lấy 8 bóng ≤ 30 s; xả lò xo bằng tay kéo Q14 <span class="ok">✓</span></td></tr>
+              <tr><td class="code">Lá cờ</td><td>Tỷ lệ 2:3, dài 70–100 mm, cột 120–150 mm, đế vừa lỗ Ø45 sâu 45 mm</td><td>Cờ 90 × 60 mm, cột Ø10 × 140 mm, đế Ø30 mm + côn dẫn tự căn tâm <span class="ok">✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 2. PHÂN RÃ TỪNG MẢNH ============ -->
+      <section id="phan-ra">
+        <h2><span class="no">2</span>Phân rã từng mảnh — vật liệu, độ dày, kích thước</h2>
+        <p class="sec-lead">Quy ước chung: đơn vị mm; dung sai chung <b>ISO 2768-m</b>; khe hở lắp ghép ≥ 1 mm mọi chỗ; lỗ vít M3 là Ø3,2 trên tấm cắt và Ø3,4 trên chi tiết in 3D; mép ngoài tấm bo R5. Formex <b>cắt CNC ưu tiên</b> (cắt laser sinh khí HCl độc — chỉ laser khi xưởng có hút khí); mica cắt laser; chi tiết nhỏ in 3D PETG.</p>
+
+        <h3 id="mo-phong-3d" style="margin-top:4px">Mô phỏng 3D — kéo để phân rã robot thành từng mảnh</h3>
+        <p style="margin:0;max-width:52rem">Mô hình dựng <b>đúng tỉ lệ 1 đơn vị = 1 mm</b> theo đặc tả 3D v2: <b>82 mảnh chính</b> (bảng tọa độ đã kiểm chứng hộp bao) + <b>20 mảnh nhỏ</b> có tọa độ (5 microswitch chưa chốt tọa độ — xem mục 7). Nòng ở góc cất <b>75°</b>, nắp P07A tách 2 tấm chừa khe 70 mm, cụm cờ ray 3 tầng ở Y=45 khi cất (không còn phễu), có đủ module leo. Khung hình mặc định không nhãn — di chuột lên mảnh chỉ hiện 1 dòng mã + tên, bấm vào mảnh mới xem thông số đầy đủ ở panel bên.</p>
+        <div class="sim-layout">
+          <div class="sim-stage" id="simStage">
+            <div class="sim-fallback" id="simFallback" style="display:none">Không tải được thư viện 3D (cần kết nối mạng). Vẫn xem được đầy đủ kích thước và độ dày của từng mảnh trong các bảng phân rã và bản vẽ cắt ở mục 2–3 bên dưới.</div>
+            <div class="sim-tip" id="simTip"></div>
+            <div class="sim-legend" aria-hidden="true">
+              <span><i style="background:#7fb3d5"></i>Formex</span>
+              <span><i style="background:#a9dfbf"></i>Mica</span>
+              <span><i style="background:#f5cba7"></i>PETG in 3D</span>
+              <span><i style="background:#f1c40f"></i>Động cơ TT</span>
+              <span><i style="background:#2471a3"></i>Servo MG996R</span>
+              <span><i style="background:#5dade2"></i>Servo SG90</span>
+              <span><i style="background:#fdfefe;border-color:#bbb"></i>PVC</span>
+              <span><i style="background:#7f8c8d"></i>Thép</span>
+            </div>
+          </div>
+          <div class="sim-side">
+            <div class="sim-ctl">
+              <label for="simRange">Phân rã <span class="mono" id="simPct">0%</span></label>
+              <input type="range" id="simRange" min="0" max="100" step="1" value="0" aria-label="Mức phân rã robot" />
+              <div class="sim-btnrow">
+                <button type="button" class="sbtn" id="simAssemble">Lắp ráp (0%)</button>
+                <button type="button" class="sbtn" id="simHalf">50%</button>
+                <button type="button" class="sbtn" id="simExplode">Phân rã hết (100%)</button>
+              </div>
+              <select id="simSelect" aria-label="Chọn mảnh theo mã"></select>
+              <div class="sim-btnrow">
+                <button type="button" class="sbtn" id="simPrev">‹ Mảnh trước</button>
+                <button type="button" class="sbtn" id="simNext">Mảnh sau ›</button>
+                <button type="button" class="sbtn" id="simHide" aria-pressed="false">Ẩn mảnh đã chọn</button>
+              </div>
+              <div class="sim-btnrow">
+                <button type="button" class="sbtn" id="simDims" aria-pressed="true">Kích thước tổng</button>
+                <button type="button" class="sbtn" id="simGrid" aria-pressed="true">Lưới sàn</button>
+                <button type="button" class="sbtn" id="simRotate" aria-pressed="false">Tự xoay</button>
+                <button type="button" class="sbtn" id="simFlag" aria-pressed="false">Cờ: đỏ → vàng</button>
+              </div>
+              <p class="sim-hint">Kéo để xoay · cuộn chuột / chụm 2 ngón để phóng to · di chuột lên mảnh để biết mã · bấm vào mảnh (hoặc chọn trong danh sách) để xem thông số. Ở 100% phân rã, mọi cặp mảnh cách nhau ≥ 20 mm và không mảnh nào chui xuống dưới sàn.</p>
+            </div>
+            <div class="sim-info card" id="simInfo"></div>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Nhóm chi tiết">
+          <button role="tab" aria-selected="true" data-tab="laser">Tấm cắt — P01–P16</button>
+          <button role="tab" aria-selected="false" data-tab="in3d">In 3D PETG — Q</button>
+          <button role="tab" aria-selected="false" data-tab="mua">Module &amp; mua sẵn — R / N / M</button>
+        </div>
+
+        <div class="tabpane on" id="pane-laser" role="tabpanel">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th class="code">Mã</th><th>Tên chi tiết</th><th>Vật liệu</th><th>Dày</th><th>Kích thước (mm)</th><th>Ghi chú gia công chính</th></tr></thead>
+              <tbody>
+                <tr><td class="code">P01</td><td>Đế gầm</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">220 × 275</td><td>Nằm GIỮA 2 vách (X 10–230, Y 10–285); 26 lỗ xuyên Ø3,2 + 1 rãnh zip + 6 lỗ pilot mép Ø2,8; 4 khoét (con lăn / M3 / 2 động cơ) — bản vẽ mục 3</td></tr>
+                <tr><td class="code">P02</td><td>Vách hông trái</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">295 × 125</td><td>17 lỗ: trục M1 Ø8, trục con lăn Ø8, mẫu gá 30×16; 3 lỗ pilot mép trên cho nắp</td></tr>
+                <tr><td class="code">P03</td><td>Vách hông phải</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">295 × 125</td><td>21 lỗ: như P02 + gá cảm biến Q07, 2 lỗ chừa leo, 4 lỗ gá con lăn P10R</td></tr>
+                <tr><td class="code">P04</td><td>Tấm trước (cửa hút)</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">218 × 120</td><td>Khoét cửa hút 196 × 50 (góc R5); cạnh cửa mài nhẵn + dán băng keo trơn</td></tr>
+                <tr><td class="code">P05</td><td>Tấm sau</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">218 × 120</td><td>Rãnh đuôi nòng 54 × 60 + rãnh cột leo 56 × 95 (đều hở mép trên); lỗ công tắc Ø12, đồng hồ điện áp Ø12, 2 lỗ luồn dây Ø8</td></tr>
+                <tr><td class="code">P06a</td><td>Sàn khay ngăn cam</td><td>Mica trong</td><td><span class="thick">5 mm</span></td><td class="num">94 × 195</td><td>Nghiêng 3° về phía sau (kê gối Q17 cao 5 mm ở đầu trước) — bóng tự lăn về cửa cấp</td></tr>
+                <tr><td class="code">P06b</td><td>Sàn khay ngăn xanh</td><td>Mica trong</td><td><span class="thick">5 mm</span></td><td class="num">110 × 195</td><td>Nghiêng 3° về phía trước; 2 lỗ bắt bản lề máng R02</td></tr>
+                <tr><td class="code">P12</td><td>Vách ngăn khay</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">195 × 40</td><td>Khoét rãnh quét cánh S2 (Y 145–245, suốt chiều cao) + rãnh nòng (Y 245–258)</td></tr>
+                <tr><td class="code">P07A-L</td><td>Nắp sau trái</td><td>Mica trong</td><td><span class="thick">5 mm</span></td><td class="num">90 × 145</td><td>Tách đôi theo C10: khe hở 70 mm (X 90–160) giữa 2 tấm là lối đi của nòng + cột súng + ống dẫn cáp</td></tr>
+                <tr><td class="code">P07A-R</td><td>Nắp sau phải</td><td>Mica trong</td><td><span class="thick">5 mm</span></td><td class="num">80 × 145</td><td>Khoét rãnh cột leo 54 × 39 (X 176–230, Y 256–295, hở mép sau)</td></tr>
+                <tr><td class="code">P07B</td><td>Nắp khay mở nhanh</td><td>Mica trong</td><td><span class="thick">5 mm</span></td><td class="num">240 × 150</td><td>Bản lề Q18 + chốt gài tay — mở ≤ 5 s lấy bóng (R10); khoét rãnh máng 46 × 46</td></tr>
+                <tr><td class="code">P08</td><td>Cột súng</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">60 × 200</td><td>X 90–150, Y 260–270, Z 45–245; lỗ chốt nòng Ø6; rãnh đứng cho nòng 54 × 70; chân cột bắt đế bằng 2 bát gá Q02k/l</td></tr>
+                <tr><td class="code">P09</td><td>Gá động cơ TT ×2</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">70 × 30</td><td>Gấp chữ U ôm hộp số TT; lỗ trục Ø6; mẫu lỗ bắt vách 30 × 16 — đo lại động cơ thật trước khi cắt (V-3)</td></tr>
+                <tr><td class="code">P10R</td><td>Gá trục con lăn phải ×1</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">40 × 40</td><td>Chỉ 1 chiếc bên phải — đầu trái con lăn đỡ trực tiếp bằng lỗ Ø8 trên vách P02</td></tr>
+                <tr><td class="code">P11</td><td>Hộp nạp (5 tấm ghép)</td><td>Mica trong</td><td><span class="thick">5 mm</span></td><td class="num">48 × 50 × 40</td><td>Chỉ chứa 1 bóng/lần; cửa nạp 42 × 42; cửa trượt Q28 đóng/mở theo cam S3</td></tr>
+                <tr><td class="code">P13</td><td>Tấm đế gá mạch (tham số)</td><td>Mica</td><td><span class="thick">5 mm</span></td><td class="num">160 × 140 danh nghĩa</td><td>2 lớp rãnh dài (dọc Y trên đế + dọc X cho mạch) — mạch trượt ±15 mm cả 2 chiều; <b>không khoan lỗ cố định khi chưa đo mạch thật (V-1)</b></td></tr>
+                <tr><td class="code">P14</td><td>Tấm đế gá khay pin</td><td>Mica</td><td><span class="thick">5 mm</span></td><td class="num">46 × 40</td><td>Khay pin xoay 90°: 36 × 30 (X 148–184, Y 226–256) dưới sàn khay, không xuyên sàn</td></tr>
+                <tr><td class="code">P15</td><td>Dầm đỡ cờ trên cao</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">20 × 165</td><td>Z 255–270: tựa sau lên đỉnh cột P08 qua đệm Q38, tựa trước lên trụ P16; hở đỉnh quỹ đạo nòng 3,0 mm ở góc cất 75° (đo lại — V-28)</td></tr>
+                <tr><td class="code">P16</td><td>Trụ trước đỡ dầm cờ</td><td>Formex</td><td><span class="thick">10 mm</span></td><td class="num">20 × 105</td><td>Z 150–255; chân bắt lên nắp P07B qua đế chân Q37</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="steel-note" style="margin-top:12px"><b>Hệ liên kết v2 (sửa lỗi lỗ vít không gặp nhau):</b> vách bắt vào đế bằng vít ngang xuyên vách vào lỗ pilot mép Ø2,8 mù sâu 8 trên mép đế; nắp bắt xuống vách bằng vít M3 đứng vào lỗ pilot mép trên của vách + bát gá góc Q02. Mọi lỗ trên mỗi tấm đều có lỗ đối ứng trên mảnh kề — đã đối chiếu từng bảng bản vẽ ở mục 3.</p>
+        </div>
+
+        <div class="tabpane" id="pane-in3d" role="tabpanel">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th class="code">Mã</th><th>Tên chi tiết</th><th>Kích thước (mm)</th><th class="num">SL</th><th>Ghi chú</th></tr></thead>
+              <tbody>
+                <tr><td class="code">Q01</td><td>Con lăn hút (2 đoạn + trục thép Ø8)</td><td class="num">ruột Ø40 × 86 ×2; Ø44 sau bọc mút; dài tổng 172</td><td class="num">1</td><td>Mút silicon 2 mm; mép dưới đè bóng 7 mm tại cửa hút; tăng tốc 2,4:1 qua cặp bánh răng Q25/Q26</td></tr>
+                <tr><td class="code">Q02</td><td>Bát gá góc (2 tấm 25×25×3 ghép chữ L)</td><td class="num">25 × 10 × 25</td><td class="num">12</td><td>4 góc đế + 4 góc nắp + 2 đỡ sàn khay + 2 đế cột súng — tọa độ từng chiếc có trong mô hình 3D</td></tr>
+                <tr><td class="code">Q03</td><td>Piston rỗng</td><td class="num">Ø43 × 30 (dung sai −0,0/−0,5)</td><td class="num">1</td><td>Khe hở 1,5 mm/bên trong lòng nòng Ø46; gioăng O-ring/mút 1,5 mm làm kín; nặng ≈ 20 g</td></tr>
+                <tr><td class="code">Q04</td><td>Cò nhả (sear) + chốt thép Ø4 + con lăn tỳ Ø6</td><td class="num">30 × 12 × 8</td><td class="num">1</td><td>Mặt cò nghiêng 15°; cam S3 vấu 2 đẩy con lăn tỳ → chốt rút khỏi piston → bắn</td></tr>
+                <tr><td class="code">Q05</td><td>Tang tời nạp lò xo</td><td class="num">Ø20 × 25</td><td class="num">1</td><td>Trên trục S4 (MG996R 360°); cáp chạy trong ống dẫn Ø4 NGOÀI thành nòng — không xuyên lò xo</td></tr>
+                <tr><td class="code">Q06</td><td>Ống giữ cờ</td><td class="num">ngoài Ø16 / trong Ø13 × 100</td><td class="num">1</td><td><b>Rãnh dọc 3 × 100 mm phía +X cho lá cờ trượt qua</b> (không có rãnh, lá cờ 90 mm kẹt ở miệng ống); đệm mút trong ống hạ cờ từ từ</td></tr>
+                <tr><td class="code">Q09</td><td>Cam trình tự 3 vấu</td><td class="num">đĩa Ø30 × 6; vấu ở 0° / 60° / 120°</td><td class="num">1</td><td>Trên trục S3: vấu 1 mở cửa nạp, vấu 2 nhả cò, vấu 3 mở cửa máng — 1 servo làm 3 việc theo trình tự</td></tr>
+                <tr><td class="code">Q10</td><td>Móc leo chữ J (thép Ø6 uốn)</td><td class="num">miệng 45; bao 45 × 18 × 40</td><td class="num">1</td><td>Cửa trọng lực tự đóng sau khi xà lọt vào; miệng 45 mm theo xà giả định Ø25–40 — <b>đo xà thật trước giải (V-8)</b></td></tr>
+                <tr><td class="code">Q11</td><td>Con lăn trên xà</td><td class="num">Ø24 × 10</td><td class="num">1</td><td>Lăn trên xà khi liên minh đẩy robot dọc xà sang Khu Nước (lăn, không trượt → lực đẩy nhỏ)</td></tr>
+                <tr><td class="code">Q14</td><td>Tay kéo xả cò (pull-tab)</td><td class="num">10 × 20 × 5</td><td class="num">1</td><td>Thò ra tấm sau P05 qua rãnh 12 × 6 — xả lò xo khi tắt nguồn, không cần nguồn điện</td></tr>
+                <tr><td class="code">Q15</td><td>Gờ chặn bóng cửa hút</td><td class="num">196 × 5 × 10</td><td class="num">1</td><td>Bắt mặt trong tấm trước P04 — chống bóng lăn ngược ra khi robot lùi</td></tr>
+                <tr><td class="code">Q16</td><td>Ròng rọc đuôi nòng</td><td class="num">Ø12 × 8</td><td class="num">1</td><td>Cáp tời đổi hướng 90° từ ống dẫn ngoài nòng vào đuôi piston</td></tr>
+                <tr><td class="code">Q17</td><td>Gối kê sàn khay</td><td class="num">20 × 15 × 5</td><td class="num">4</td><td>Kê sàn khay nghiêng 3° (2 chiếc cho P06a, 2 cho P06b)</td></tr>
+                <tr><td class="code">Q18</td><td>Bản lề nắp khay (thép, mua sẵn)</td><td class="num">20 × 15</td><td class="num">2</td><td>Nắp P07B mở tay ≤ 5 s (R10)</td></tr>
+                <tr><td class="code">Q20</td><td>Gối nâng ray cờ</td><td class="num">40 × 20 × 25</td><td class="num">2</td><td>Giữa dầm P15 và ray cờ R03</td></tr>
+                <tr><td class="code">Q22</td><td>Cầu dẫn nạp</td><td class="num">50 × 16 × 3</td><td class="num">1</td><td>Gắn cứng vào nòng, xoay cùng nòng; dốc 5 mm hạ tâm bóng từ 125 (trên khay) xuống 120 (tâm cổng nạp nòng)</td></tr>
+                <tr><td class="code">Q23 + Q24</td><td>Gá servo S2 + cánh phân luồng</td><td class="num">gá 23 × 12 × 30; cánh 45 × 40 × 3</td><td class="num">1 bộ</td><td>Cánh với tới Y=215 gạt bóng sang ngăn cam/xanh; quét qua rãnh trên vách ngăn P12, hở ≥ 1 mm mỗi bên</td></tr>
+                <tr><td class="code">Q25 / Q26</td><td>Bánh răng tăng tốc con lăn 48T / 20T</td><td class="num">Ø50 / Ø22 × 8; mô-đun 1,0</td><td class="num">1 cặp</td><td>Tỉ số 2,4:1; khoảng cách tâm 34 ±0,2 mm</td></tr>
+                <tr><td class="code">Q39</td><td>Que dò lỗ (thép Ø3 × 100)</td><td class="num">Ø3 × 100, đầu vát côn 30°</td><td class="num">1</td><td>Treo ở đầu tay đòn cờ, cách trục ống cờ 15 mm; que tụt 45 mm khi gặp miệng lỗ → xác nhận ống đã trên lỗ ±5 mm trước khi thả cờ</td></tr>
+                <tr><td class="code">Q27–Q38</td><td>Mảnh nhỏ còn lại (gá M3, cửa trượt hộp nạp, tai nòng, kẹp dây, tai cò, gờ miệng máng, gá S5, tay kẹp cờ, đế chân trụ, đệm kê dầm, gá receiver)</td><td class="num">xem mô hình 3D</td><td class="num">11 loại</td><td>Đều có tọa độ + vector phân rã trong mô hình 3D ở trên (nhóm “Mảnh nhỏ” trong danh sách chọn mảnh)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tabpane" id="pane-mua" role="tabpanel">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th class="code">Mã</th><th>Tên</th><th>Quy cách chốt</th><th class="num">SL</th></tr></thead>
+              <tbody>
+                <tr><td class="code">R01</td><td>Rãnh dẫn cong J (Formex uốn nóng)</td><td>Bán kính cong 60; từ con lăn (Z=33) lên sàn khay (Z=100), khe hở 2 đầu ≤ 1 mm</td><td class="num">1</td></tr>
+                <tr><td class="code">R02</td><td>Máng trượt thả bóng xanh (3 tấm Formex)</td><td>Tiết diện trong 46 × 46; dài 250; cất gập đứng 90°, vươn ra trước 190 mm (tổng 485 mm)</td><td class="num">1</td></tr>
+                <tr><td class="code">R03</td><td>Tay đòn trượt cắm cờ — ray 3 TẦNG</td><td>Hành trình 235 mm; ống cờ Y=45 khi cất → Y=−195 khi cắm; tổng khi vươn 498 mm. <b>Không cắt trước khi đo núi thật (V-29)</b></td><td class="num">1</td></tr>
+                <tr><td class="code">R04</td><td>Cột leo ngoài (hộp Formex 10)</td><td>54 × 40 × 320; lòng trong 34 × 20; vấu hãm trọng lực (không lò xo)</td><td class="num">1</td></tr>
+                <tr><td class="code">R05</td><td>Cột leo trong (hộp Formex 5)</td><td>32 × 18 × 330; răng cưa cách 12 mm; vươn tới Z=665</td><td class="num">1</td></tr>
+                <tr><td class="code">N10</td><td>Module tời leo (M4 + giảm tốc 8:1 + tang Ø20)</td><td>40 × 20 × 45; 2 cáp Ø2 quấn ngược chiều (vươn cột / nâng thân)</td><td class="num">1</td></tr>
+                <tr><td class="code">M01–M04</td><td>Động cơ TT 1:48 + bánh Ø65 + caster Ø30</td><td>TT lấy từ bộ KIT (không bán lẻ); bánh Ø65 × 26; caster Ø30 + càng 5 mm mua thêm</td><td class="num">4 TT</td></tr>
+                <tr><td class="code">Servo</td><td>MG996R 180° ×2 (S1, S3) + MG996R 360° ×1 (S4) + SG90 ×2 (S2, S5)</td><td>KIT chỉ có 1 MG996 chưa rõ loại — kiểm tra 180°/360° rồi mua thêm 2 MG996R 180° chính hãng</td><td class="num">5</td></tr>
+                <tr><td class="code">M05</td><td>Ống PVC làm nòng</td><td>Ø50 ngoài, lòng Ø46 danh nghĩa, dài 160 — đo lòng thật theo cấp PN trước khi chốt piston (V-7)</td><td class="num">1</td></tr>
+                <tr><td class="code">M06</td><td>Lò xo nén (bộ 3 cỡ dây 1,8 / 2,0 / 2,2 mm)</td><td>Ø ngoài 40, dài tự do 120; k = 0,23 / 0,36 / 0,54 N/mm — đo k thật rồi chọn (V-6)</td><td class="num">1 bộ</td></tr>
+                <tr><td class="code">M10</td><td>Cảm biến màu TCS3200 (GY-31)</td><td>Mắt ở X=220 nhìn ngang vào bóng, cách mặt bóng ≈ 30 mm</td><td class="num">1</td></tr>
+                <tr><td class="code">M11</td><td>Pin 18650 chính hãng 2600 mAh</td><td>2 bộ × 2 cell (bộ A từ KIT, bộ B mua thêm); xả liên tục ≥ 5 A; dán nhãn A/B</td><td class="num">4 cell</td></tr>
+                <tr><td class="code">M08</td><td>Microswitch thường đóng</td><td>3 nấc nạp lò xo + 2 nấc leo — tọa độ chốt khi lắp, chưa có trong mô hình 3D</td><td class="num">5</td></tr>
+                <tr><td class="code">M09</td><td>Bộ cờ (tự làm)</td><td>Cột Ø10 × 140 + đế Ø30 + côn dẫn Ø30→Ø5 cao 40 + lá cờ 90 × 60; kèm 1 bộ dự phòng</td><td class="num">2 bộ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note" style="margin-top:12px"><b>Đã bỏ ở v2:</b> phễu dẫn hướng cắm cờ Q13 (Ø90) và đế phễu Q35 — phễu lòi 5 mm ra trước khi cất (dài tổng 301,9 mm &gt; 300) và dù vươn hết cỡ vẫn cách tâm lỗ 15 mm (160 + 25 = 185 ≠ 200). Thay bằng côn dẫn gắn trên đế cờ (đi theo cờ xuống lỗ, không chiếm chiều dài R01) + que dò Q39.</div>
+        </div>
+      </section>
+
+      <!-- ============ 3. BẢN VẼ CẮT ============ -->
+      <section id="ban-ve">
+        <h2><span class="no">3</span>Bản vẽ cắt CNC / laser từng tấm — vị trí lỗ theo tọa độ</h2>
+        <p class="sec-lead">Chọn mã tấm để xem bản vẽ phẳng. Gốc tọa độ ở góc dưới–trái của tấm (u = ngang, v = dọc, mm); mỗi tấm ghi rõ ánh xạ (u, v) sang tọa độ robot. Lỗ vít M3 khoan Ø3,2 mm, góc tấm bo R5. Dung sai cắt thực tế: CNC ±0,3 mm, laser ±0,5 mm — bắt buộc cắt thử 1 tấm P01 và đo lại trước khi cắt loạt (mục 7).</p>
+        <div class="plate-layout">
+          <div>
+            <div class="plate-btns" id="plateBtns" role="group" aria-label="Chọn tấm"></div>
+            <div class="card plate-meta" style="margin-top:12px" id="plateMeta"></div>
+          </div>
+          <div id="plateSvgBox"></div>
+        </div>
+      </section>
+
+      <!-- ============ 4. ĐỘNG CƠ & SERVO ============ -->
+      <section id="dong-co">
+        <h2><span class="no">4</span>Bố trí động cơ vàng &amp; servo — bản đồ cổng ThingBot</h2>
+        <p class="sec-lead">Dùng hết giới hạn luật RE02: 04 động cơ TT + 05 servo. Hai thay đổi lớn so với v1: <b>S1 và S3 nâng lên MG996R</b> (tính lại mô-men cho thấy SG90 không đủ) và <b>M4 làm tời leo</b> (không còn “dự phòng”). Mọi số động cơ TT là <b>số chuẩn chung</b> (Adafruit/SunFounder) — đo lại trên động cơ thật của bộ KIT trước khi cắt gá.</p>
+
+        <h3>Động cơ vàng TT (4 chiếc — cổng M1–M4)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th class="code">Cổng</th><th>Vị trí</th><th>Nhiệm vụ</th><th>Số liệu chốt</th></tr></thead>
+            <tbody>
+              <tr><td class="code">M1</td><td>Bánh trái</td><td>Chạy trái (vi sai)</td><td>Trục (Y=232, Z=32,5); bánh tâm X=−13 (ngoài vách)</td></tr>
+              <tr><td class="code">M2</td><td>Bánh phải</td><td>Chạy phải (vi sai)</td><td>Trục (Y=232, Z=32,5); bánh tâm X=253; track 266 mm</td></tr>
+              <tr><td class="code">M3</td><td>Con lăn hút</td><td>Thu bóng vào khay qua cặp bánh răng 48T:20T = 2,4:1</td><td>Thân X 22–44, Y 24–60, Z 24–94 (trục đứng); tâm 2 bánh răng cách nhau 34 mm</td></tr>
+              <tr><td class="code">M4</td><td>Module tời leo N10</td><td>Vươn cột leo + nâng thân robot lên xà</td><td>Giảm tốc in 3D 8:1 + tang Ø20; mô-men ra 4,80 kg·cm @ 6V (cần 3,08) — mục 6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px">Tốc độ xe có tải ở 7,4V: <b>0,55–0,68 m/s</b> (đo thực tế trên thảm EVA — V-12). Khi hút bóng, code khóa PWM xe ≤ 70% → xe 0,48 m/s, trong khi mặt con lăn đạt 0,885 m/s có tải: tỉ số hút <b>1,84×</b> (≥ 1,5× mới hút tin cậy). Lực kéo làm việc 2,11 N → gia tốc 0,68 m/s² với robot 3,08 kg; bán kính quay ≈ 0 (vi sai quay tại chỗ). <b>Quyết định 2WD:</b> 4WD bị loại vì chiếm hết 4 cổng M — không còn cổng cho con lăn hút.</p>
+
+        <h3>Servo (5 chiếc — cổng S1–S5)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th class="code">Cổng</th><th>Loại chốt</th><th>Vị trí</th><th>Nhiệm vụ</th><th>Mô-men cần / có</th></tr></thead>
+            <tbody>
+              <tr><td class="code">S1</td><td><b>MG996R 180°</b></td><td>Mặt trước cột P08, tâm (120, Z=171,5)</td><td>Chỉnh góc nòng vô cấp 25–80° (cất 75°, bắn phẳng 30°, bắn dốc 75°)</td><td class="num">3,00 / ≈10 kg·cm (biên 3,3×)</td></tr>
+              <tr><td class="code">S2</td><td>SG90 180°</td><td>Sát vách ngăn, tâm (127, 190, 127)</td><td>Cánh phân luồng Q24: gạt bóng sang ngăn cam / ngăn xanh theo hàng đợi màu</td><td class="num">≤0,20 / 1,8 kg·cm (biên 9×)</td></tr>
+              <tr><td class="code">S3</td><td><b>MG996R 180°</b></td><td>Mặt sau cột P08, tâm (120, Z=172)</td><td>Cam 3 vấu Q09: mở cửa nạp → nhả cò bắn → mở cửa máng, theo trình tự 0–180°</td><td class="num">1,52 / ≈10 kg·cm (biên 6,6×)</td></tr>
+              <tr><td class="code">S4</td><td>MG996R 360°</td><td>Mặt sau cột P08, tâm (95, Z=217)</td><td>Tời nạp lò xo: quay tang Q05 Ø20 kéo piston về sau tới nấc nạp</td><td class="num">3,26 / ≈10 kg·cm (biên 3,1×)</td></tr>
+              <tr><td class="code">S5</td><td>SG90 180°</td><td>Đầu tay đòn cờ, tâm (120, 45, 330)</td><td>Đa năng: 30° nhả chốt máng R02; 90° mở kẹp cờ. Hai việc không trùng thời điểm trong trận</td><td class="num">≤0,20 / 1,8 kg·cm (biên ≥9×)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note" style="margin-top:12px"><b>Vì sao S1/S3 không dùng SG90:</b> v1 tính mô-men góc nòng là 0,30 kg·cm — sai đơn vị: cụm nòng 0,30 kg × tay đòn 100 mm = <b>3,00 kg·cm</b>, trong khi SG90 chỉ có 1,8 kg·cm. Cam cò tính theo mô hình nêm (mặt cò nghiêng 15° + con lăn tỳ) cần 1,52 kg·cm — SG90 biên chỉ 1,18×, dưới chuẩn an toàn 2×. Cả hai đều chốt MG996R 180°. Khi nhận servo phải phân biệt bản 180°/360° bằng xung thử (1500 µs: 360° dừng, 180° về giữa) rồi dán nhãn trước khi lắp.</div>
+
+        <h3>Cảm biến màu &amp; hàng đợi phân loại</h3>
+        <div class="card">
+          <p style="margin:0"><b>TCS3200 (GY-31)</b> đặt trong khung, tâm (X=225, Y=200, Z=120), mắt ở X=220 nhìn ngang (−X) vào bóng — không chắn đường bóng (lỗi P0 cũ). Đấu nối: S2→IO0, S3→IO1, OUT→IO4, S0=5V, S1=GND (tỉ lệ 20%), OE=GND. Khi hút, cảm biến đọc màu từng bóng; code giữ <b>hàng đợi FIFO</b>, S2 phân luồng theo hàng đợi, còi buzzer báo màu (cam = 1 tiếng ngắn, xanh = 2 tiếng). Hiệu chỉnh tại sân: đạt khi đọc đúng <b>≥ 19/20 lần (95%)</b> mỗi màu mới dùng trong trận; dự phòng là người lái quan sát bóng qua nắp mica trong và phân luồng bằng tay.</p>
+        </div>
+
+        <h3>Điện tử &amp; nguồn</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Linh kiện</th><th>Vị trí (v2)</th><th>Ghi chú</th></tr></thead>
+            <tbody>
+              <tr><td>Mạch ThingBot (2 mạch chồng Core + Shield)</td><td>Đặt THẤP trên đế P01, tâm (120, 150), trên tấm gá tham số P13 + trụ cách điện 6–8 mm</td><td>Hạ trọng tâm (CoG Z=129). <b>Kích thước mạch chưa được hãng công bố</b> — gá dạng rãnh dài ±15 mm; liên hệ xin số đo: ThingEdu 037 212 1543</td></tr>
+              <tr><td>Receiver PS2</td><td>Gá Q21 trên dầm cờ P15, tâm (120, 242, 277,5), ăng-ten hướng lên</td><td>Dây 6 chân nối dài 300 mm, chừa võng 30 mm ở 2 đầu</td></tr>
+              <tr><td>Khay pin 2×18650</td><td>Trên tấm P14: X 148–184, Y 226–256, Z 45–65 (dưới sàn khay)</td><td>Xoay 90° so với v1 nên không xuyên sàn khay; cách cột P08 2 mm, cách module tời 4 mm</td></tr>
+              <tr><td>Công tắc nguồn + đồng hồ điện áp mini</td><td>Tấm sau P05: công tắc (X=120, Z=110), đồng hồ (X=160, Z=110)</td><td>Pin (+) → công tắc ngoài → jack ThingBot; đo điện áp trước trận, không thay pin trong trận</td></tr>
+              <tr><td>Microswitch ×5</td><td>3 nấc nạp lò xo trên cột P08 + 2 nấc leo trên cột R04</td><td>Thường đóng, cắm IO5 (+ dự phòng IO0/IO1); tọa độ chốt khi lắp</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px">Ngân sách nguồn: dòng đỉnh thiết kế ≤ 3,0 A; khóa liên động phần mềm không chạy đồng thời M4 leo + S4 tời súng + S1/S3. Một bộ pin 2600 mAh tiêu thụ ≈ 75 mAh/trận — xoay 2 bộ mỗi 3–4 trận, thay pin khi điện áp hở mạch ≤ 7,6 V, <b>không chạy tời leo khi pin dưới 7,6 V</b>. Mục chưa biết: ThingBot có hạ áp cổng động cơ hay không (V-2) — phải đo điện áp ra cổng M1–M4 ở pin đầy 8,4V trước khi chốt PWM tối đa.</p>
+      </section>
+
+      <!-- ============ 5. SÚNG · MÁNG · CỜ ============ -->
+      <section id="sung">
+        <h2><span class="no">5</span>Súng bắn bóng, máng trượt &amp; cắm cờ</h2>
+        <p class="sec-lead">Thay đổi lớn nhất của v2: nòng hạ xuống tâm Z=120 — ngang tầm khay (tâm bóng trên khay Z=125) nên bóng <b>lăn ngang</b> vào nòng qua hộp nạp và cổng đáy nòng Ø42, không phải “leo” lên nòng cao như v1. Súng chỉ còn 2 việc: bắn cam vào Khu Chữa Cháy và bắn dốc xanh lên Rãnh 3; Rãnh 1–2 do máng trượt đảm nhiệm.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 760 300" role="img" aria-label="Mặt cắt súng lò xo v2: cổng nạp đáy nòng, piston rỗng, lò xo, cò và cam 3 vấu, tang tời ngoài thành nòng">
+            <rect x="60" y="70" width="600" height="84" class="svg-fill" rx="10"/>
+            <rect x="60" y="88" width="600" height="48" class="svg-thin"/>
+            <circle cx="150" cy="112" r="30" class="svg-ball"/>
+            <rect x="215" y="90" width="26" height="44" fill="var(--accent)" rx="3"/>
+            <polyline points="241,112 258,84 275,140 292,84 309,140 326,84 343,140 360,84 377,140 394,84 411,140 428,112" class="svg-acc-line"/>
+            <rect x="428" y="82" width="14" height="60" class="svg-fill"/>
+            <path d="M215 134 l14 26 h-28 z" fill="var(--steel)"/>
+            <rect x="120" y="154" width="60" height="26" class="svg-thin" stroke-dasharray="5 4"/>
+            <path d="M228 168 C 320 240, 480 240, 548 196" class="svg-thin" stroke-dasharray="5 4"/>
+            <circle cx="560" cy="186" r="22" class="svg-steel" stroke-width="3"/>
+            <rect x="530" y="208" width="60" height="40" class="svg-fill" rx="4"/>
+            <rect x="52" y="66" width="10" height="92" fill="var(--accent)" rx="4"/>
+            <text x="150" y="40" text-anchor="middle" class="svg-txt-sm">bóng Ø40</text>
+            <text x="228" y="40" text-anchor="middle" class="svg-txt-sm">piston Q03 Ø43 rỗng</text>
+            <text x="335" y="40" text-anchor="middle" class="svg-txt-sm">lò xo k = 0,36 N/mm</text>
+            <text x="150" y="204" text-anchor="middle" class="svg-txt-sm">cổng nạp Ø42 + cầu dẫn Q22</text>
+            <text x="215" y="196" text-anchor="middle" class="svg-txt-sm">cò Q04</text>
+            <text x="560" y="272" text-anchor="middle" class="svg-txt-sm">tang Q05 + S4 (MG996R 360°)</text>
+            <text x="420" y="252" text-anchor="middle" class="svg-txt-sm">cáp trong ống dẫn Ø4 ngoài thành nòng</text>
+            <text x="660" y="105" class="svg-txt-sm">miệng nòng</text>
+          </svg>
+          <figcaption><b>Mặt cắt súng (sơ đồ nguyên lý, nòng vẽ nằm ngang).</b> Trình tự một phát bắn: bóng từ hộp nạp lăn qua cầu dẫn Q22, hạ 5 mm vào cổng đáy nòng → S4 quay tang tời kéo piston về sau, nén lò xo, cò Q04 khóa ở nấc nạp → S1 chỉnh góc → S3 quay cam, vấu 2 đẩy cò nhả chốt → lò xo đẩy piston, piston đẩy bóng ra. Cáp tời chạy trong ống dẫn ngoài thành nòng, <b>không xuyên qua lò xo</b>.</figcaption>
+        </figure>
+
+        <div class="grid2" style="margin-top:16px">
+          <div class="card">
+            <h3 style="margin-top:0">Thông số cấu tạo</h3>
+            <ul class="tight">
+              <li><b>Nòng:</b> ống PVC Ø50 ngoài / lòng Ø46 danh nghĩa, dài 160 mm (130 về trước + 30 về sau chốt), chốt tại (Y=265, Z=120) trên cột P08. Góc làm việc: cất <b>75°</b>, bắn phẳng <b>30°</b>, bắn dốc <b>75°</b>.</li>
+              <li><b>Cấp bóng:</b> hộp nạp P11 (48 × 50 × 40) chứa đúng 1 bóng; cổng đáy nòng Ø42 (+0,5/−0,0) tại Y=250 khi nòng ngang; cầu dẫn Q22 gắn cứng vào nòng.</li>
+              <li><b>Piston Q03:</b> PETG rỗng Ø43 × 30, ≈ 20 g; gioăng O-ring/mút 1,5 mm → Ø ngoài khi lắp ≈ 45,5, hở 0,25 mm/bên.</li>
+              <li><b>Lò xo:</b> Ø ngoài 40, dây 2,0 mm, dài tự do 120 mm, k = 0,36 N/mm (bộ mua gồm 3 cỡ dây để chọn sau khi đo k thật).</li>
+              <li><b>Nạp:</b> S4 + tang Ø20 (r = 10 mm): mô-men cần tối đa 3,26 kg·cm ở nấc khóa N5; MG996R ≈ 10 kg·cm — dư 3,1×.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">5 nấc nạp &amp; tầm bắn <span style="font-weight:500;color:var(--ink2)">(tính có lực cản + khối lượng piston — đo lại bằng slow-motion, V-11)</span></h3>
+            <ul class="tight">
+              <li><span class="mono">N1</span> nén 20 mm → v₀ ≈ 1,7 m/s — bắn dốc Rãnh 3 cự ly rất gần.</li>
+              <li><span class="mono">N2</span> nén 30 mm → v₀ ≈ 2,5 m/s — <b>Chữa Cháy gần</b>: tầm 0,74 m ở góc 30°.</li>
+              <li><span class="mono">N3</span> nén 40 mm → v₀ ≈ 3,3 m/s — <b>Chữa Cháy xa</b>: tầm ≈ 0,96 m.</li>
+              <li><span class="mono">N4</span> nén 55 mm → v₀ ≈ 4,5 m/s — dự phòng, không dùng bắn Chữa Cháy (tầm &gt; 1,2 m vượt ô).</li>
+              <li><span class="mono">N5</span> nén 80 mm → v₀ ≈ 6,6 m/s — <b>KHÓA, không dùng trong trận</b> (tầm &gt; 2,4 m, vượt sân).</li>
+              <li><b>Bắn Rãnh 3:</b> v₀ ≈ 2,0 m/s ở 75°, miệng nòng cách tâm rãnh 0,25 m theo phương ngang → bóng rơi gần thẳng đứng, vận tốc chạm 2,87 m/s. Chỉ bắn 1–2 quả.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:16px">
+          <div class="card">
+            <h3 style="margin-top:0">Máng trượt R02 — bóng xanh lên Rãnh 1 &amp; 2</h3>
+            <ul class="tight">
+              <li>Máng 3 tấm Formex, tiết diện trong 46 × 46, dài 250, bản lề tại (X=192, Y=60, Z=105) ở mép trước ngăn xanh.</li>
+              <li><b>Cất:</b> gập đứng 90° (miệng Z ≈ 355), đi qua rãnh 46 × 46 trên nắp P07B. <b>Vươn:</b> S5 quay 30° nhả chốt trọng lực → máng hạ bằng trọng lực tới cữ ngang, miệng vươn 190 mm ra trước (tổng 485 mm ≤ 500).</li>
+              <li>Miệng máng Z=90, bóng ra với v ≈ 0,5 m/s: rơi xuống Rãnh 1 (Z=15) lệch ngang 64 mm, chạm 1,4 m/s; vào Rãnh 2 (Z=95) gần như lăn ngang, chạm ≈ 0,6 m/s — nhẹ hơn hẳn súng bắn.</li>
+              <li>Cửa máng mở từng bóng bằng cam S3 vấu 3 qua dây cáp; gờ Q32 chống bóng lăn ngược. Máng và tay cờ <b>không vươn cùng lúc</b> (liên động S5 / S3-cam).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Cắm cờ — tay đòn ray 3 tầng + côn dẫn + que dò</h3>
+            <ul class="tight">
+              <li><b>Ray 3 tầng R03</b> (tầng cố định Formex + 2 tầng PETG): hành trình <b>235 mm</b> trong khi chiều dài cất chỉ ~125 mm. Ống cờ từ Y=45 (cất) tới <b>Y=−195</b> khi cắm — cách tâm lỗ giả định 5 mm, trong dung sai (45−30)/2 = 7,5 mm. Dài tổng khi vươn 498 mm ≤ 500 (biên 2 mm).</li>
+              <li><b>Côn dẫn trên đế cờ</b> (Ø30→Ø5, cao 40, gắn dưới đế cờ Ø30): mũi côn chui vào miệng lỗ trước, bắt sai lệch tới ±20 mm rồi tự căn đế vào tâm lỗ trong 55 mm rơi cuối. Côn thuộc bộ cờ — không tính vào chiều dài R01 của robot.</li>
+              <li><b>Que dò lỗ Q39</b> (thép Ø3 × 100): lái xe quét chậm qua đỉnh núi; que tụt 45 mm khi gặp miệng lỗ → xác nhận ống đã trên lỗ ±5 mm rồi mới mở kẹp S5, cờ hạ từ từ bằng đệm mút (≈ 0,5 m/s), không thả rơi tự do.</li>
+              <li><b>Rãnh lá cờ trên ống Q06:</b> rãnh 3 × 100 mm phía +X — lá cờ dày 2 mm trượt trong rãnh khi cột hạ; ống còn ~300° thành dẫn hướng cột Ø10.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:16px"><b>Điểm cờ 40đ là CÓ ĐIỀU KIỆN — đọc trước khi cắt ray cờ.</b> Toàn bộ cụm cờ tính trên <b>giả định lỗ cắm nằm cách chân núi 200 mm</b> (tâm núi 400 × 400). Luật V4 chỉ cho mặt bằng núi và hình vẽ, không ghi con số này trong văn bản. Nếu lỗ thật ở vị trí khác: tính lại hành trình = (vị trí lỗ + 5) − 45 và kiểm tra dài tổng ≤ 500 mm; nếu hành trình cần &gt; 240 mm thì kiến trúc này không tới được lỗ. Vì vậy: <b>đo núi thật (V-29) và thử thả cờ đạt 5/5 trên mô hình núi thật (V-30) TRƯỚC khi cắt ray R03 và trước khi chốt khuyến nghị cấu hình A</b>. Nếu V-29/V-30 thất bại, cấu hình A mất tối đa 40đ cờ (còn 300đ nhiệm vụ) và phải đánh giá lại A so với B.</div>
+
+        <div class="steel-note" style="margin-top:12px"><b>An toàn súng:</b> đeo kính bảo hộ khi nạp; nòng chỉ hướng về bia/sân, không có người trong 2 m trước nòng; chỉ nạp tới N4 (N5 đã khóa cơ khí). Xả lò xo sau trận và trước khi vận chuyển bằng <b>tay kéo Q14</b> thò ra tấm sau — không cần nguồn. Kẹt bóng trong nòng: tắt nguồn, xả lò xo trước, rồi mới đẩy bóng ra bằng que nhựa từ miệng nòng.</div>
+      </section>
+
+      <!-- ============ 6. LEO XÀ ============ -->
+      <section id="leo">
+        <h2><span class="no">6</span>Module leo xà — tời M4, cột 2 tầng, chốt trọng lực</h2>
+        <p class="sec-lead">Leo là đòn bẩy điểm lớn nhất: hệ số nhân áp lên toàn bộ điểm trận của cả liên minh 4 robot, và “Tổng hệ số nhân” là tiêu chí phụ xếp hạng số 1. Module leo chiếm vùng chừa sẵn ở góc sau-phải khung: cột ngoài R04 (X 176–230, Y 256–296), module tời N10 đặt ngay trước chân cột.</p>
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-top:0">Hình học &amp; trình tự leo</h3>
+            <ul class="tight">
+              <li>Xà cao 650 mm. <b>Cột 2 tầng:</b> ống ngoài R04 cao 320 (Z 55–375) + ống trong R05 dài 330 vươn lên tới <b>Z=665</b> — móc cao hơn xà 15 mm để chụp từ trên xuống. Khi treo, cao tổng ≈ 680 mm &lt; 850.</li>
+              <li>Robot chỉ cần nâng thân cho bánh rời sàn: hành trình nâng thực tế <b>≈ 250 mm</b> (không phải 650 — móc với tới xà trước, tời kéo thân lên sau).</li>
+              <li><b>Pha 1</b> (~13,5 s): M4 quay thuận — cáp C_ext kéo ống trong vươn 300 mm, móc Q10 chụp xà, cửa trọng lực tự đóng. <b>Pha 2</b> (~11,2 s): M4 đổi chiều — cáp C_lift kéo thân lên 250 mm. Tổng leo ≈ 25 s + tiếp cận/định vị ~15 s ≈ <b>40 s</b> → <b>bắt đầu leo muộn nhất lúc 2:15</b> để còn 5 s ổn định trước khi hết giờ.</li>
+              <li>Sang Khu Nước (≥ 430 mm dọc xà): cấu hình A không còn cổng động cơ cho xe lăn trên xà — dùng <b>robot liên minh đẩy</b> (luật B.4.3 cho phép đẩy robot đang treo và hỗ trợ đưa lên xà). Móc có con lăn Ø24 nên lực đẩy cần nhỏ; thời gian đẩy ≈ 5 s.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Lực, tời &amp; giữ vị trí khi mất nguồn</h3>
+            <ul class="tight">
+              <li>Robot 3,08 kg → trọng lượng 30,2 N. Tang Ø20 (r = 10 mm) cần mô-men <b>3,08 kg·cm</b>. Động cơ TT trực tiếp (0,8 kg·cm) không đủ → <b>hộp giảm tốc in 3D 8:1</b> (2 cặp 12T→34T), hiệu suất 0,75: mô-men ra <b>4,80 kg·cm @ 6V</b> (biên 1,56×) / 5,88 @ 7,4V (biên 1,91×). Tốc độ cáp 22,3 mm/s (tính bằng RPM có tải 170 — không dùng RPM không tải).</li>
+              <li><b>Chốt hãm trọng lực:</b> vấu thép trên ống ngoài tự rơi vào răng cưa (cách 12 mm) trên ống trong + pin thép Ø6 rơi vào lỗ khi vươn đủ tầm — giữ robot treo nguyên vị trí khi hết giờ/mất nguồn, qua đủ 5 s ổn định. Hạ robot sau trận: Human Player nhấc vấu bằng tay. <b>Không dùng lò xo</b> ở bất kỳ khâu giữ nào (tránh RC04).</li>
+              <li>Cáp dự phòng 2 sợi Ø2 (mỗi sợi chịu &gt; 200 N, tải 30,2 N). Robot treo nghiêng ≈ 7,6° vì cột đặt lệch tâm X=205 so với trọng tâm X=118 — chấp nhận được, không chạm sàn.</li>
+              <li>Mức điểm: tự treo hoàn toàn ở Khu Đất = <b>+0,10</b>; được đẩy sang Khu Nước = <b>+0,20</b>; chỉ chạm xà còn chạm sàn = +0,05. Mỗi thanh tối đa 2 robot, leo đúng thanh của liên minh mình.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. LẮP RÁP & KIỂM CHỨNG ============ -->
+      <section id="lap-rap">
+        <h2><span class="no">7</span>Lắp ráp thành sản phẩm, hiệu chỉnh &amp; kiểm chứng</h2>
+        <p class="sec-lead">Lắp theo 8 bước, mỗi bước có điểm kiểm tra (checkpoint) — không qua checkpoint thì không sang bước sau. Nguyên tắc: lắp lỏng trước, căn chỉnh xong mới siết chặt (đặc biệt bánh răng, ray trượt, cột leo). Dụng cụ: tua vít PH1/PH2, thước kẹp 150 mm, thước thép 300 mm, đồng hồ vạn năng, cân 5 kg, kính bảo hộ, app đo góc + camera slow-motion 240 fps.</p>
+
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-top:0">8 bước lắp ráp (tổng ≈ 7 giờ)</h3>
+            <ol class="steps">
+              <li><b>Khung gầm (~45′):</b> 12 bát gá Q02 → vách P02/P03 → tấm P04/P05 → sàn P06a/b + vách ngăn P12 + gối Q17 → nắp P07A-L/R + P07B (kê long đen 1 mm dưới 4 bát gá góc nắp). ✓ Khung đo 240 × 295 × 150 ±1 mm, 2 đường chéo chênh ≤ 1 mm.</li>
+              <li><b>Truyền động (~60′):</b> gá P09 + M1/M2 + bánh Ø65 → caster (Y=70) → con lăn Q01 + M3 + bánh răng 48T/20T (tâm cách 34 ±0,2) → rãnh J R01 → đấu dây M1–M3. ✓ Xe chạy thẳng (lệch &lt; 5° trên 2 m), tốc độ có tải 0,55–0,68 m/s.</li>
+              <li><b>Khay + cấp liệu (~45′):</b> hộp nạp P11 + cửa trượt Q28 → TCS3200 + gá Q07 → S2 + cánh Q24 → cầu dẫn Q22 (gắn nòng ở bước 4). ✓ <b>Hút 8/8 bóng không kẹt, lặp 3 lần</b>; bóng lăn tự do dưới nắp.</li>
+              <li><b>Súng (~60′)</b> — đọc quy trình an toàn lò xo trước: cột P08 + S1/S3/S4 → nòng + chốt Ø6 → piston + lò xo → cò Q04 + cam Q09 → tời Q05 + cáp + ròng rọc Q16 → tay kéo Q14. ✓ <b>Bắn N2 trúng ô 600 × 600 ≥ 4/5 quả ở cự ly 0,5 m</b>; đo dài tổng ở góc cất 75° = 296,9 mm.</li>
+              <li><b>Máng + cờ (~45′):</b> máng R02 + cửa máng + chốt → dầm P15 + trụ P16 + gối Q20 + ray R03 → ống Q06 + que dò Q39 + S5 + kẹp Q34 → bộ cờ. ✓ <b>Máng vào đúng rãnh ≥ 4/5; cắm cờ 5/5 lần</b> trên mô hình núi thật.</li>
+              <li><b>Module leo (~60′):</b> cột ngoài R04 → cột trong R05 + móc Q10 + con lăn Q11 → module tời N10 → cáp C_ext/C_lift → chốt cài + vấu hãm trọng lực. ✓ <b>Treo giữ ≥ 5 s sau khi ngắt nguồn</b>, đủ tải 3,08 kg (8 bóng + cờ).</li>
+              <li><b>Điện tử (~45′):</b> tấm gá P13 + mạch → khay pin P14 + công tắc + đồng hồ → đấu dây M1–M4, S1–S5, PS2, TCS, microswitch (kiểm tra màu dây servo GND–5V–S trước khi cắm, dán nhãn từng dây) → receiver trên dầm P15 → cấp nguồn lần đầu không gắn lò xo. ✓ Mọi cổng hoạt động; 5V đo 5,0 ±0,2 V; dòng không tải &lt; 0,5 A.</li>
+              <li><b>Hiệu chỉnh (~60′):</b> TCS đọc đúng ≥ 19/20 mỗi màu → góc nòng sai ≤ 1° ở 0/30/45/75° → đo v₀/tầm bắn N1–N4 bằng slow-motion (v₀ N2 ≈ 2,5 m/s ±10%) → cân trọng tâm (X 110–130, Y 175–195, Z 120–140; lệch thì dời pin/mạch trên rãnh dài) → chạy thử 1 trận 180 s trọn vẹn, pin cuối trận &gt; 7,6 V.</li>
+            </ol>
+          </div>
+          <div>
+            <div class="card">
+              <h3 style="margin-top:0">Tự kiểm tra trước mỗi trận</h3>
+              <ul class="check">
+                <li>Robot lọt khung đo 300 × 300 × 850; nòng ở góc cất <b>75°</b> (vạch dấu trên cột P08), đo dài tổng tới <b>mép ống</b> — không đo tới tâm.</li>
+                <li>Máng gập lên (chốt S5 ở 0°); tay cờ thu gọn (ống cờ Y=45); cột leo thu gọn, chốt cài đã lắp; không chở sẵn bóng (chỉ cờ).</li>
+                <li>Pin &gt; 7,6 V; đúng 02 cell 18650 nối tiếp trong khay chắc chắn, không hàn dây trực tiếp vào pin.</li>
+                <li>Chỉ 01 ThingBot, tối đa 04 TT + 05 servo, 01 PS2; mọi dây nối trực tiếp vào ThingBot.</li>
+                <li>PS2 ghép nối ổn định ở 5 m; TCS đã hiệu chỉnh tại sân (≥ 19/20).</li>
+                <li>Lò xo ở trạng thái XẢ khi mang robot ra sân; chỉ nạp khi nòng đã hướng về khu vực nhiệm vụ.</li>
+                <li>Cờ đúng tỷ lệ 2:3 (90 × 60), cột 140 mm, đế Ø30 + côn dẫn; có cờ dự phòng ở Pit.</li>
+                <li>Số hiệu đội + tấm màu liên minh đúng màu trận, gắn 2 bên vách (đọc được từ 5 m).</li>
+              </ul>
+            </div>
+            <div class="note" style="margin-top:16px"><b>Timeline trận 180 s (cấu hình A):</b> 0:00–0:40 hút + phân loại 8 bóng → 0:40–1:20 bắn 4 cam → 1:20–1:50 máng thả xanh R1/R2 → 1:50–2:05 vươn tay cờ → 2:05–2:20 cắm cờ → di chuyển tới xà và <b>bắt đầu leo muộn nhất 2:15</b> → leo xong 2:40, ổn định tới 2:45, còn 15 s dự phòng. Nếu cắm cờ chậm quá 2:10: bỏ leo treo, chỉ chạm xà ở Khu Đất (+0,05) thay vì leo dở dang.</div>
+          </div>
+        </div>
+
+        <h3>30 mục phải kiểm chứng bằng số đo thật — 3 mục chặn chế tạo</h3>
+        <p style="max-width:52rem">Bản v2 không bịa số cho những gì chưa đo được. Ba mục dưới đây <b>chặn</b> việc cắt/in các mảnh liên quan; 27 mục còn lại (điện áp ra cổng động cơ V-2, kích thước TT/bánh/khay pin V-3/4/5, hệ số lò xo V-6, servo V-9, độ chính xác TCS V-10, v₀ thực V-11, dòng đỉnh và sụt áp V-12/13/14, lực kéo cò V-16, khe hở miệng nòng–dầm cờ V-28…) đo theo thứ tự: đo bộ KIT ngay khi nhận → đo ống PVC trước khi mua piston → đo tại sân khi lắp và chạy thử.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th class="code">Mã</th><th>Mục phải đo</th><th>Cách đo</th><th>Hậu quả nếu bỏ qua</th></tr></thead>
+            <tbody>
+              <tr><td class="code">V-1</td><td>Kích thước mạch ThingBot: dài × rộng, 4 vị trí lỗ, Ø lỗ, chiều cao chồng 2 mạch, vị trí cổng</td><td>Thước kẹp đo mạch thật hoặc xin file STEP từ ThingEdu (037 212 1543 / anh.vungoc@rogo.com.vn). Hãng không công bố số này ở bất kỳ nguồn công khai nào</td><td>Gá P13 sai → mạch không bắt được hoặc cổng bị che. <b>Không cắt tấm gá P13 trước khi có số đo</b></td></tr>
+              <tr><td class="code">V-29</td><td>Vị trí lỗ cờ trên núi thật: cách chân núi bao nhiêu mm, bề rộng từng tầng, độ sâu lỗ</td><td>Đo mô hình núi thật tại sân (thước dây + thước kẹp) hoặc đọc Hình 7–8 của luật V4</td><td>Hành trình ray cờ 235 mm tính sai → cờ không vào lỗ, mất 20–40đ/trận. <b>Không cắt ray R03 trước khi có V-29</b></td></tr>
+              <tr><td class="code">V-30</td><td>Thử thả cờ 5/5 trên mô hình núi thật (côn dẫn + que dò Q39)</td><td>Chạy quy trình cắm cờ đầy đủ 5 lần liên tiếp trên núi đúng kích thước V-29</td><td>&lt; 5/5 → chỉnh côn dẫn / cữ vươn / vị trí que dò; vẫn thất bại thì đánh giá lại khuyến nghị cấu hình A</td></tr>
+              <tr><td class="code">V-7</td><td>Đường kính trong ống PVC theo cấp áp PN</td><td>Thước kẹp đo lòng ống mua được (PN10/PN16/PN20)</td><td>Piston Ø43 sai theo lòng ống thật (Ø44 → piston Ø41; Ø47 → piston Ø44): kẹt hoặc rò hơi mất vận tốc</td></tr>
+              <tr><td class="code">V-8</td><td>Đường kính xà leo tại sân thi đấu</td><td>Hỏi BTC / đo xà tại sân</td><td>Móc Q10 miệng 45 mm không chụp được xà lớn hơn, hoặc tuột với xà nhỏ hơn Ø20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="steel-note" style="margin-top:12px"><b>Trạng thái file CAD:</b> máy chủ hiện chưa cài OpenSCAD/CadQuery nên bản v2 bàn giao <b>đặc tả tham số</b> (mọi kích thước có tên biến, tọa độ lỗ đầy đủ ở mục 3) + script kiểm chứng hộp bao — chưa sinh được file STEP/STL/DXF thật và không tự bịa các file đó. Sau khi cài công cụ: viết 1 file tham số/mảnh → xuất STEP AP242 + STL + DXF → chạy lại kiểm chứng hộp bao với tọa độ từ file CAD (sai lệch &gt; 0,5 mm thì sửa file tham số).</p>
+      </section>
+
+      <!-- ============ 8. VẬT TƯ & CHI PHÍ ============ -->
+      <section id="vat-tu">
+        <h2><span class="no">8</span>Bảng vật tư (BOM) — cấu hình A</h2>
+        <p class="sec-lead">Giá ghi rõ trạng thái: <b>đã kiểm chứng</b> trên web ngày 30/11/2026 (bộ KIT và mạch ThingBot tại thingedges.com) hoặc <b>ước tính</b> — phải báo giá lại trước khi mua. Tổng v2 cao hơn kỳ vọng v1 (~1,5–1,8 triệu ngoài KIT) chủ yếu vì in 3D tính theo khối lượng thực và 2 servo MG996R chính hãng.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Món</th><th class="num">SL</th><th class="num">Đơn giá</th><th class="num">Thành tiền</th><th>Trạng thái giá</th></tr></thead>
+            <tbody>
+              <tr><td><b>Bộ KIT ThingBot</b> (mạch + 4 TT + servo + pin + sạc + PS2 + khung mica)</td><td class="num">1 bộ</td><td class="num">2.999.000</td><td class="num"><b>2.999.000</b></td><td><span class="ok">Đã kiểm chứng</span> — thingedges.com. Chỉ lấy mạch + động cơ; khung mica KIT không dùng</td></tr>
+              <tr><td>Formex 10 mm 300×400 (2 dùng + 1 dự phòng)</td><td class="num">3 tấm</td><td class="num">50.000</td><td class="num">150.000</td><td>Ước tính</td></tr>
+              <tr><td>Mica 5 mm 300×400 (1 dùng + 1 dự phòng)</td><td class="num">2 tấm</td><td class="num">100.000</td><td class="num">200.000</td><td>Ước tính</td></tr>
+              <tr><td>Cắt CNC Formex cả loạt theo bản vẽ mục 3</td><td class="num">1 loạt</td><td class="num">250.000</td><td class="num">250.000</td><td>Ước tính — báo giá lại theo số tấm</td></tr>
+              <tr><td>In 3D PETG (~285 g theo khối lượng thực)</td><td class="num">~285 g</td><td class="num">~1.050/g</td><td class="num">300.000</td><td>Ước tính — báo giá theo gram tại cửa hàng</td></tr>
+              <tr><td>Servo MG996R 180° chính hãng (mua thêm cho S1, S3)</td><td class="num">2</td><td class="num">150.000</td><td class="num">300.000</td><td>Ước tính (120–180k/chiếc). Không khuyến nghị servo clone: mô-men thực thường thấp hơn danh nghĩa, rủi ro ở S1/S3</td></tr>
+              <tr><td>Bánh đa hướng Ø30 + càng</td><td class="num">1 bộ</td><td class="num">40.000</td><td class="num">40.000</td><td>Ước tính — KIT không có caster</td></tr>
+              <tr><td>Cảm biến màu TCS3200 (GY-31)</td><td class="num">1</td><td class="num">60.000</td><td class="num">60.000</td><td>Ước tính</td></tr>
+              <tr><td>Pin 18650 chính hãng 2600 mAh (bộ B)</td><td class="num">2 cell</td><td class="num">65.000</td><td class="num">130.000</td><td>Ước tính — bộ A lấy từ KIT</td></tr>
+              <tr><td>Khay pin 2×18650 dự phòng</td><td class="num">1</td><td class="num">30.000</td><td class="num">30.000</td><td>Ước tính</td></tr>
+              <tr><td>Ống PVC Ø50 + bộ lò xo 3 cỡ dây + cáp thép Ø1,5/Ø2 + ròng rọc</td><td class="num">1 bộ</td><td class="num">80.000</td><td class="num">80.000</td><td>Ước tính — đo lòng PVC trước khi mua piston/lò xo</td></tr>
+              <tr><td>Thép Ø6/Ø8, chốt, bản lề, vít M3, đai ốc, long đen, dây zip, mút, keo, dây nối dài</td><td class="num">1 bộ</td><td class="num">100.000</td><td class="num">100.000</td><td>Ước tính</td></tr>
+              <tr><td>Bóng bàn Ø40 tập</td><td class="num">10</td><td class="num">5.000</td><td class="num">50.000</td><td>Ước tính — bóng thi đấu do BTC cấp</td></tr>
+              <tr><td>Công tắc nguồn + 5 microswitch + đồng hồ điện áp mini</td><td class="num">1 bộ</td><td class="num">80.000</td><td class="num">80.000</td><td>Ước tính</td></tr>
+              <tr><td>Vận chuyển (linh kiện + cắt + in)</td><td class="num">1</td><td class="num">50.000</td><td class="num">50.000</td><td>Ước tính</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="total-box"><span>Cộng ngoài KIT 1.790.000 + dự phòng 10% 179.000 → <b style="font-size:1rem">≈ 1.969.000 ₫</b> · Tổng toàn dự án gồm KIT</span><b>≈ 4.968.000 ₫</b></div>
+        <p style="margin-top:10px">Mạch ThingBot mua lẻ là 959.000 ₫ (đã kiểm chứng, thingedges.com — trang danh sách ghi “Hết hàng” nhưng trang chi tiết vẫn có nút thêm vào giỏ; mua bộ KIT 2.999.000 ₫ rẻ hơn mua lẻ từng món). Nếu cần tiết kiệm: tối ưu infill in 3D xuống 40% cho chi tiết không chịu tải (~240k) và dùng mica dự phòng làm tấm gá (−100k) → ngoài KIT về khoảng 1,8 triệu.</p>
+
+        <h3>Nhà cung cấp tham khảo</h3>
+        <div class="card">
+          <ul class="tight" style="margin:0">
+            <li>In 3D miền Nam — <span class="mono">0846750507</span> (FSC Millennia, Thầy Đạt).</li>
+            <li>Thi công sân miền Trung — micaphuoclai.com / 3dtechmart.vn — <span class="mono">0988555109</span> (FSC 3DN, Thầy Vũ).</li>
+            <li>ThingEdu (số đo mạch, file STEP, cổng kết nối) — <span class="mono">037 212 1543</span> / anh.vungoc@rogo.com.vn.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>Nguồn của bản thiết kế v2:</b> Luật thi đấu Bảng Robotics V4 (FANROC 2026); báo cáo đánh giá độc lập bản v1 (12 lỗi P0 / 46 P1 / 16 P2 — v2 đã sửa 12/12 P0); thông số mạch ThingBot và giá bộ KIT tại thingedges.com (kiểm chứng web 30/11/2026); thông số chuẩn động cơ TT 1:48 (Adafruit/SunFounder — số chuẩn chung, phải đo lại trên động cơ thật); thư mục tài liệu gốc của đội: <a href="https://drive.google.com/open?id=190RMD5NKGAUq4p3GRyoMLeVF1tqWct0O&amp;usp=drive_fs" target="_blank" rel="noopener">thư mục Drive FANROC</a>.</p>
+        <p>Tên thiết kế: <b>Maker Hút – Súng + Module Leo (cấu hình A)</b> — bản v2 chốt ngày 30/11/2026. Mọi số đo trong trang này là mm nếu không ghi khác. Chuẩn áp dụng: ghi kích thước và dung sai theo ISO 2768-m; đặc tả tham số sẵn sàng xuất STEP AP242 khi có công cụ CAD.</p>
+      </footer>
+    </div>
+
+    <script>
+      /* ---------- Tabs: phân rã chi tiết ---------- */
+      var tabBtns = document.querySelectorAll('.tabs button[data-tab]');
+      tabBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          tabBtns.forEach(function(b){ b.setAttribute('aria-selected','false'); });
+          btn.setAttribute('aria-selected','true');
+          document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.remove('on'); });
+          document.getElementById('pane-' + btn.getAttribute('data-tab')).classList.add('on');
+        });
+      });
+
+      /* ---------- Bản vẽ cắt CNC / laser (số liệu v2, §5.1) ---------- */
+      /* holes: [u, v, dia] · cutouts: [u, v, w, h] — gốc dưới-trái của tấm, mm */
+      var PLATES = [
+        { id:'P01', name:'Đế gầm', mat:'Formex · cắt CNC', thick:10, w:220, h:275, qty:1,
+          map:'u = X − 10 · v = Y − 10 (tọa độ robot)',
+          holes:[[143,221,3.2],[169,221,3.2],[143,241,3.2],[169,241,3.2],
+                 [100,60,3.2],[120,60,3.2],
+                 [172,252,3.2],[214,252,3.2],[172,268,3.2],[214,268,3.2],
+                 [90,262,3.2],[90,268,3.2],[130,262,3.2],[130,268,3.2],
+                 [50,138,3.2],[50,142,3.2],[170,138,3.2],[170,142,3.2],
+                 [50,80,3.2],[170,80,3.2],[50,200,3.2],[170,200,3.2],
+                 [183,225,3.2],[213,225,3.2],[183,235,3.2],[213,235,3.2]],
+          cutouts:[[10,0,200,40],[10,0,26,52],[0,186,24,72],[196,186,24,72]],
+          notes:['26 lỗ xuyên Ø3,2: khay pin ×4 · caster ×2 · chân cột leo ×4 · bát gá cột Q02k/l ×4 · bát gá sàn Q02i/j ×4 · tấm gá mạch P13 ×4 · module tời N10 ×4.',
+                 '1 rãnh zip 12 × 4 tại u 150–162, v 231–235 (không vẽ) + 6 lỗ pilot mép Ø2,8 mù sâu 8 ở 2 mép trái/phải (v = 20/140/260, Z=40) — khoan ngang vào mép, không vẽ trên mặt tấm.',
+                 '4 khoét (ô đứt nét): rãnh con lăn 200 × 40 hở mép trước · khoét M3 26 × 52 · rãnh động cơ trái/phải 24 × 72 hở mép. Không có rãnh bánh — bánh nằm ngoài vách.'] },
+        { id:'P02', name:'Vách hông trái', mat:'Formex · cắt CNC', thick:10, w:295, h:125, qty:1,
+          map:'u = Y (dọc robot) · v = Z − 20 (cao)',
+          holes:[[232,12.5,8],[217,4.5,3.2],[217,20.5,3.2],[247,4.5,3.2],[247,20.5,3.2],
+                 [25,35,8],[30,50,3.2],[55,50,3.2],
+                 [30,20,3.2],[150,20,3.2],[270,20,3.2],
+                 [5,40,3.2],[5,100,3.2],[290,40,3.2],[290,100,3.2],
+                 [70,82.5,3.2],[250,82.5,3.2]],
+          notes:['Lỗ trục M1 Ø8 tại (232, 12,5) — dung sai +0,2/−0,0. Mẫu gá M1 30 × 16: (217/247, 4,5/20,5).',
+                 'Lỗ trục con lăn Ø8 tại (25, 35) — đầu trái con lăn đỡ trực tiếp bằng lỗ này (không có gá P10L). Lỗ gá M3 Ø3,2: (30, 50), (55, 50).',
+                 'Bắt đế ×3 (v=20) → pilot mép P01 · bắt P04/P05 ×4 · bắt sàn P06 ×2. Thêm 3 lỗ pilot mép trên Ø2,8 (u = 30/150/270, khoan từ trên xuống) cho nắp P07A-L. Tổng 17 lỗ mặt + 3 pilot.'] },
+        { id:'P03', name:'Vách hông phải', mat:'Formex · cắt CNC', thick:10, w:295, h:125, qty:1,
+          map:'u = Y (dọc robot) · v = Z − 20 (cao)',
+          holes:[[232,12.5,8],[217,4.5,3.2],[217,20.5,3.2],[247,4.5,3.2],[247,20.5,3.2],
+                 [25,35,8],[30,50,3.2],[55,50,3.2],
+                 [30,20,3.2],[150,20,3.2],[270,20,3.2],
+                 [5,40,3.2],[5,100,3.2],[290,40,3.2],[290,100,3.2],
+                 [70,82.5,3.2],[250,82.5,3.2],
+                 [200,90,3.2],[200,110,3.2],[274,80,3.2],[286,120,3.2],
+                 [15,30,3.2],[15,60,3.2],[45,30,3.2],[45,60,3.2]],
+          notes:['Như P02 (trục M2 Ø8, gá M2, trục con lăn) + 8 lỗ thêm: gá cảm biến Q07 ×2 (200, 90/110) · chừa leo ×2 (274, 80), (286, 120) · gá con lăn P10R ×4 (15/45, 30/60). Tổng 21 lỗ mặt + 3 pilot mép trên.'] },
+        { id:'P04', name:'Tấm trước (cửa hút)', mat:'Formex · cắt CNC', thick:10, w:218, h:120, qty:1,
+          map:'u = X − 11 · v = Z − 20',
+          holes:[[49,70,3.2],[109,70,3.2],[169,70,3.2],[49,20,3.2],[169,20,3.2]],
+          cutouts:[[11,15,196,50]],
+          notes:['Cửa hút 196 × 50 (u 11–207, v 15–65), góc trong bo R5, dung sai +0,5/−0,0 — không hẹp hơn, bóng Ø40 phải qua thoải mái.',
+                 'Lỗ gờ chặn Q15 ×3 tại v=70 · lỗ rãnh dẫn R01 ×2 tại v=20. 4 lỗ pilot mép Ø2,8 ở 2 mép trái/phải (v = 40/100) nhận vít từ vách.'] },
+        { id:'P05', name:'Tấm sau', mat:'Formex · cắt CNC', thick:10, w:218, h:120, qty:1,
+          map:'u = X − 11 · v = Z − 20',
+          holes:[[109,90,12],[149,90,12],[29,90,8],[189,90,8]],
+          cutouts:[[82,60,54,60],[165,25,56,95],[103,97,12,6]],
+          notes:['Lỗ công tắc nguồn Ø12 tại (109, 90) — đo lại công tắc thật, có thể là Ø16 (V-22). Lỗ đồng hồ điện áp Ø12 tại (149, 90). Lỗ luồn dây Ø8 ×2 tại (29/189, 90) — lót gen co nhiệt.',
+                 'Khoét (ô đứt nét): rãnh đuôi nòng 54 × 60 hở mép trên · rãnh cột leo + tời 56 × 95 hở mép trên · rãnh tay kéo xả cò 12 × 6.'] },
+        { id:'P06a', name:'Sàn khay ngăn cam', mat:'Mica trong · cắt laser', thick:5, w:94, h:195, qty:1,
+          map:'u = X − 11 · v = Y − 60',
+          holes:[[34,170,3.2],[72,170,3.2],[34,210,3.2],[72,210,3.2],
+                 [89,20,3.2],[89,180,3.2],[49,2,3.2],[169,2,3.2],[19,5,3.2],[79,5,3.2]],
+          cutouts:[[82,165,12,30],[0,0,11,10]],
+          notes:['Nghiêng 3° về phía sau khi lắp (gối Q17 ở đầu trước). Rãnh nòng 12 × 30 hở mép phải + mép sau; khoét góc 11 × 10 cho bánh răng 48T.',
+                 'Lỗ: hộp nạp P11 ×4 · vách ngăn P12 ×2 · rãnh dẫn R01 ×2 (v=2) · gối kê Q17 ×2. 4 lỗ pilot mép Ø2,8 sâu 4 ở 2 mép (không vẽ).'] },
+        { id:'P06b', name:'Sàn khay ngăn xanh', mat:'Mica trong · cắt laser', thick:5, w:110, h:195, qty:1,
+          map:'u = X − 115 · v = Y − 60',
+          holes:[[5,20,3.2],[5,180,3.2],[72,5,3.2],[82,5,3.2],[25,190,3.2],[95,190,3.2]],
+          cutouts:[[0,165,32,30]],
+          notes:['Nghiêng 3° về phía trước khi lắp (gối Q17 ở đầu sau). Rãnh nòng 32 × 30 hở mép trái + mép sau — cùng P06a và khe vách ngăn tạo rãnh liên tục X 93–147.',
+                 'Lỗ: vách ngăn P12 ×2 · bản lề máng R02 ×2 tại (72/82, 5) · gối kê Q17 ×2 tại v=190.'] },
+        { id:'P07A-L', name:'Nắp sau trái', mat:'Mica trong · cắt laser', thick:5, w:90, h:145, qty:1,
+          map:'u = X · v = Y − 150',
+          holes:[[5,30,3.2],[5,120,3.2],[55,5,3.2],[65,5,3.2]],
+          notes:['Bắt vách ×2 tại (5, 30/120) → pilot mép trên P02. Bản lề nắp khay ×2 tại (55/65, 5).',
+                 'Giữa P07A-L và P07A-R là khe hở 70 × 145 (X 90–160, Y 150–295) cho nòng + cột súng + ống dẫn cáp đi qua — không khoét rãnh nào thêm trên tấm này.'] },
+        { id:'P07A-R', name:'Nắp sau phải', mat:'Mica trong · cắt laser', thick:5, w:80, h:145, qty:1,
+          map:'u = X − 160 · v = Y − 150',
+          holes:[[75,30,3.2],[75,120,3.2],[15,5,3.2],[25,5,3.2]],
+          cutouts:[[16,106,54,39]],
+          notes:['Bắt vách ×2 tại (75, 30/120) → pilot mép trên P03. Bản lề ×2 tại (15/25, 5).',
+                 'Rãnh cột leo 54 × 39 (u 16–70, v 106–145) hở mép sau — cột R04 (X 176–230, Y 256–295) đi qua.'] },
+        { id:'P07B', name:'Nắp khay mở nhanh', mat:'Mica trong · cắt laser', thick:5, w:240, h:150, qty:1,
+          map:'u = X · v = Y',
+          holes:[[55,145,3.2],[65,145,3.2],[175,145,3.2],[185,145,3.2],
+                 [60,8,3.2],[180,8,3.2],
+                 [110,35,3.2],[130,35,3.2],[110,45,3.2],[130,45,3.2]],
+          cutouts:[[169,37,46,46]],
+          notes:['Bản lề ×4 tại v=145 (mép sau) → bản lề Q18 sang P07A-L/R. Chốt gài tay ×2 tại (60/180, 8). Chân trụ cờ P16 ×4.',
+                 'Rãnh máng 46 × 46 (u 169–215, v 37–83) — máng gập đứng đi qua. Khi lắp: kê long đen 1 mm dưới 4 bát gá góc nắp để bóng Ø40 (đỉnh Z=145) hở nắp 1 mm.'] },
+        { id:'P08', name:'Cột súng', mat:'Formex · cắt CNC', thick:10, w:60, h:200, qty:1,
+          map:'u = X − 90 · v = Z − 45',
+          holes:[[30,75,6],
+                 [5,110,3.2],[55,110,3.2],[5,145,3.2],[55,145,3.2],
+                 [10,110,3.2],[50,110,3.2],[10,145,3.2],[50,145,3.2],
+                 [5,155,3.2],[55,155,3.2],[5,190,3.2],[55,190,3.2],
+                 [10,5,3.2],[50,5,3.2]],
+          cutouts:[[3,40,54,70]],
+          notes:['Lỗ chốt nòng Ø6 tại (30, 75) — dung sai +0,1/−0,0, chốt thép Ø6. Rãnh đứng cho nòng 54 × 70 (u 3–57, v 40–110), góc R5.',
+                 'Gá servo: S1 mặt trước (u 5/55, v 110/145) · S3 mặt sau (u 10/50, v 110/145) · S4 mặt sau lệch trái (u 5/55, v 155/190). Đế gá ×2 tại v=5 → bát gá Q02k/l. 2 lỗ pilot đỉnh Ø2,8 cho dầm P15 qua đệm Q38.'] }
+      ];
+
+      var plateBtns = document.getElementById('plateBtns');
+      var plateMeta = document.getElementById('plateMeta');
+      var plateBox  = document.getElementById('plateSvgBox');
+
+      PLATES.forEach(function(p, i){
+        var b = document.createElement('button');
+        b.textContent = p.id;
+        b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        b.addEventListener('click', function(){ selectPlate(i); });
+        plateBtns.appendChild(b);
+      });
+
+      function selectPlate(i){
+        var p = PLATES[i];
+        var btns = plateBtns.querySelectorAll('button');
+        btns.forEach(function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+
+        var maxW = 560, maxH = 400, pad = 46;
+        var s = Math.min((maxW - pad * 2) / p.w, (maxH - pad * 2) / p.h);
+        var W = p.w * s, H = p.h * s;
+        var vbW = W + pad * 2, vbH = H + pad * 2 + 8;
+        function X(x){ return pad + x * s; }
+        function Y(y){ return pad + H - y * s; }
+
+        var svg = '<svg viewBox="0 0 ' + vbW + ' ' + vbH + '" role="img" aria-label="Bản vẽ tấm ' + p.id + ' ' + p.name + '">';
+        svg += '<rect x="' + pad + '" y="' + pad + '" width="' + W + '" height="' + H + '" rx="' + (5 * s) + '" style="fill:var(--panel2);stroke:var(--ink);stroke-width:2"/>';
+        (p.cutouts || []).forEach(function(c){
+          svg += '<rect x="' + X(c[0]) + '" y="' + Y(c[1] + c[3]) + '" width="' + (c[2] * s) + '" height="' + (c[3] * s) + '" style="fill:var(--bg);stroke:var(--accent);stroke-width:2" stroke-dasharray="6 4"/>';
+        });
+        p.holes.forEach(function(hole){
+          var r = Math.max(hole[2] / 2 * s, 2.6);
+          svg += '<circle cx="' + X(hole[0]) + '" cy="' + Y(hole[1]) + '" r="' + r + '" style="fill:var(--bg);stroke:var(--steel);stroke-width:1.8"/>';
+          svg += '<circle cx="' + X(hole[0]) + '" cy="' + Y(hole[1]) + '" r="1.3" style="fill:var(--steel)"/>';
+        });
+        svg += '<text x="' + (pad + W / 2) + '" y="' + (vbH - 4) + '" text-anchor="middle" style="font-family:var(--mono);font-size:14px;fill:var(--accent-ink);font-weight:600">' + p.w + ' mm</text>';
+        svg += '<text x="16" y="' + (pad + H / 2) + '" text-anchor="middle" transform="rotate(-90 16 ' + (pad + H / 2) + ')" style="font-family:var(--mono);font-size:14px;fill:var(--accent-ink);font-weight:600">' + p.h + ' mm</text>';
+        svg += '<text x="' + X(0) + '" y="' + (Y(0) + 20) + '" style="font-family:var(--mono);font-size:11px;fill:var(--ink2)">(0,0)</text>';
+        svg += '</svg>';
+        plateBox.innerHTML = svg;
+
+        var html = '<div class="dim">' + p.id + ' — ' + p.name + '</div>';
+        html += '<p style="margin:6px 0">Vật liệu: <b>' + p.mat + ' ' + p.thick + ' mm</b> · Kích thước: <span class="mono">' + p.w + ' × ' + p.h + ' mm</span> · Số lượng: <b>' + p.qty + '</b></p>';
+        html += '<p style="margin:6px 0" class="mono">' + p.map + '</p>';
+        html += '<ul class="tight">';
+        p.notes.forEach(function(n){ html += '<li>' + n + '</li>'; });
+        html += '</ul>';
+        html += '<p style="margin:6px 0 0;color:var(--ink2);font-size:.86rem">Vòng tròn xanh = lỗ khoan (tâm có chấm tọa độ) · ô đứt nét cam = phần khoét. Tọa độ tính từ góc dưới–trái (0,0) của tấm.</p>';
+        plateMeta.innerHTML = html;
+      }
+      selectPlate(0);
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      /* ================= Mô phỏng 3D phân rã — đặc tả 3D v2 (82 mảnh chính + 20 mảnh nhỏ có tọa độ) =================
+         Hệ tọa độ thiết kế (mm): X 0–240 (rộng), Y 0–295 (dài, 0 = mặt trước), Z 0 = mặt sàn.
+         Ánh xạ Three.js: threeX = X − 120 · threeY = Z · threeZ = 150 − Y.
+         Tâm + kích thước + vector phân rã Δ lấy nguyên từ bảng tọa độ §3/§4 của đặc tả 3D v2
+         (đã kiểm chứng: lắp ráp 0 cặp chồng lấn; phân rã 100% 0 cặp < 20 mm; hộp bao tổng 292 × 296,9 × 450). */
+      (function(){
+        var stage = document.getElementById('simStage');
+        var fallback = document.getElementById('simFallback');
+        var infoBox = document.getElementById('simInfo');
+        var tip = document.getElementById('simTip');
+        if(!stage || !window.THREE){
+          if(fallback) fallback.style.display = 'flex';
+          if(infoBox) infoBox.innerHTML = '<div class="dim">Mô phỏng 3D chưa tải được</div><p style="margin:8px 0 0">Xem các bảng phân rã và bản vẽ cắt bên dưới để có đầy đủ kích thước, độ dày của từng mảnh.</p>';
+          return;
+        }
+        var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* [mã, tên, nhóm, hình, vật liệu, Cx, Cy, Cz, Sx, Sy, Sz, Δx, Δy, Δz, nhãn vật liệu, chế tạo, ghi chú, (kích thước hiển thị)] */
+        var PARTS = [
+          ['P01','Đế gầm','Khung','box','formex',120,147.5,40,220,275,10,0,-140,0,'Formex','Cắt CNC','26 lỗ xuyên Ø3,2 + 1 rãnh zip + 6 pilot mép; 4 khoét (con lăn / M3 / 2 động cơ). Đế nằm giữa 2 vách.'],
+          ['P02','Vách hông trái','Khung','box','formex',5,147.5,82.5,10,295,125,-120,0,0,'Formex','Cắt CNC','17 lỗ mặt + 3 pilot mép trên; lỗ trục M1 Ø8 và lỗ trục con lăn Ø8 (đầu trái con lăn đỡ trực tiếp tại đây).'],
+          ['P03','Vách hông phải','Khung','box','formex',235,147.5,82.5,10,295,125,120,0,0,'Formex','Cắt CNC','21 lỗ mặt: như P02 + gá cảm biến Q07, 2 lỗ chừa leo, 4 lỗ gá P10R.'],
+          ['P04','Tấm trước (cửa hút)','Khung','box','formex',120,5,80,218,10,120,0,-200,0,'Formex','Cắt CNC','Khoét cửa hút 196 × 50, góc trong R5, dung sai +0,5/−0,0.'],
+          ['P05','Tấm sau','Khung','box','formex',120,290,80,218,10,120,0,200,0,'Formex','Cắt CNC','Rãnh đuôi nòng 54 × 60 + rãnh cột leo 56 × 95 (hở mép trên); lỗ công tắc Ø12, đồng hồ điện áp Ø12.'],
+          ['P06a','Sàn khay ngăn cam','Khung','box','mica',58,157.5,102.5,94,195,5,0,0,120,'Mica trong','Cắt laser','Nghiêng 3° về phía sau khi lắp (gối Q17 ở đầu trước); mặt sàn Z=100.'],
+          ['P06b','Sàn khay ngăn xanh','Khung','box','mica',170,157.5,102.5,110,195,5,0,0,160,'Mica trong','Cắt laser','Nghiêng 3° về phía trước khi lắp; có 2 lỗ bắt bản lề máng R02.'],
+          ['P12','Vách ngăn khay','Khung','box','formex',110,157.5,125,10,195,40,0,80,180,'Formex','Cắt CNC','Khoét rãnh quét cánh S2 (Y 145–245, suốt chiều cao) + rãnh nòng (Y 245–258, Z 120–145).'],
+          ['P07A-L','Nắp sau trái','Khung','box','mica',45,222.5,147.5,90,145,5,0,140,240,'Mica trong','Cắt laser','Khe hở 70 mm (X 90–160, Y 150–295) giữa 2 tấm nắp sau là lối đi của nòng + cột súng + ống dẫn cáp.'],
+          ['P07A-R','Nắp sau phải','Khung','box','mica',200,222.5,147.5,80,145,5,0,140,240,'Mica trong','Cắt laser','Khoét rãnh cột leo 54 × 39 (X 176–230, Y 256–295), hở mép sau.'],
+          ['P07B','Nắp khay mở nhanh','Khung','box','mica',120,75,147.5,240,150,5,0,0,200,'Mica trong','Cắt laser','Bản lề Q18 + chốt gài tay — mở ≤ 5 s lấy bóng (R10); khoét rãnh máng 46 × 46; kê long đen 1 mm khi lắp.'],
+          ['P08','Cột súng','Khung','box','formex',120,265,145,60,10,200,0,0,300,'Formex','Cắt CNC','Lỗ chốt nòng Ø6 tại (120, Z=120); rãnh đứng cho nòng 54 × 70; S1 mặt trước, S3/S4 xếp chồng đứng mặt sau.'],
+          ['P15','Dầm đỡ cờ trên cao','Khung','box','formex',120,182.5,262.5,20,165,15,0,140,320,'Formex','Cắt CNC','Tựa sau lên đỉnh cột P08 qua đệm Q38, tựa trước lên trụ P16; hở đỉnh quỹ đạo nòng 3,0 mm ở góc cất 75° (đo lại — V-28).'],
+          ['P16','Trụ trước đỡ dầm cờ','Khung','box','formex',120,40,202.5,20,10,105,0,-160,300,'Formex','Cắt CNC','Chân bắt lên nắp P07B qua đế chân Q37.'],
+          ['Q20a','Gối nâng ray cờ (sau)','Khung','box','petg',120,100,282.5,40,20,25,0,0,400,'PETG in 3D','In 3D','Giữa dầm P15 và ray cờ R03.'],
+          ['Q20b','Gối nâng ray cờ (trước)','Khung','box','petg',120,180,282.5,40,20,25,0,0,400,'PETG in 3D','In 3D','Giữa dầm P15 và ray cờ R03.'],
+          ['P09L','Gá động cơ TT trái','Truyền động','box','formex',21,232,35,22,70,30,-200,0,0,'Formex','Cắt CNC','Gá chữ U ôm hộp số TT; lỗ trục Ø6; mẫu lỗ bắt vách 30 × 16.'],
+          ['P09R','Gá động cơ TT phải','Truyền động','box','formex',219,232,35,22,70,30,200,0,0,'Formex','Cắt CNC','Đối xứng P09L.'],
+          ['P10R','Gá trục con lăn phải','Truyền động','box','formex',225,30,65,10,40,40,200,-60,0,'Formex','Cắt CNC','Chỉ 1 chiếc bên phải — đầu trái con lăn đỡ bằng lỗ Ø8 trên vách P02.'],
+          ['Q01','Con lăn hút','Truyền động','cylX','roller',132,25,55,172,44,44,0,-320,0,'PETG + mút silicon + trục thép Ø8','In 3D + bọc mút','2 đoạn ruột Ø40 × 86; Ø44 sau bọc mút 2 mm; tốc độ mặt 0,885 m/s có tải (tăng tốc 2,4:1).'],
+          ['M1','Động cơ TT — bánh trái','Truyền động','box','tt',21,232,35,22,70,31,-260,0,0,'Động cơ TT 1:48 (từ KIT)','Mua sẵn (KIT)','Hộp số 70 × 22 × 18; trục Ø5,4; 200 RPM @ 6V không tải; stall 0,8 kg·cm. Số chuẩn chung — đo lại trên động cơ thật (V-3).'],
+          ['M2','Động cơ TT — bánh phải','Truyền động','box','tt',219,232,35,22,70,31,260,0,0,'Động cơ TT 1:48 (từ KIT)','Mua sẵn (KIT)','Như M1.'],
+          ['M3','Động cơ TT — con lăn','Truyền động','box','tt',33,42,59,22,37,70,-160,-260,0,'Động cơ TT 1:48 (từ KIT)','Mua sẵn (KIT)','Thân trục đứng X 22–44, Y 24–60, Z 24–94; trục ra tại (Y=42, Z=84,4) mang bánh răng 48T.'],
+          ['Q25','Bánh răng 48T','Truyền động','cylX','petg',16,42,84.4,8,50,50,-220,-320,0,'PETG in 3D','In 3D','Mô-đun 1,0; Ø ngoài 50, dày 8; trên trục M3.'],
+          ['Q26','Bánh răng 20T','Truyền động','cylX','petg',16,25,55,8,22,22,-220,-200,0,'PETG in 3D','In 3D','Mô-đun 1,0; Ø ngoài 22, dày 8; trên trục con lăn; khoảng cách tâm 2 bánh răng đúng 34 mm.'],
+          ['Banh_T','Bánh chủ động trái Ø65','Truyền động','wheel','wheel',-13,232,32.5,26,65,65,-320,0,0,'Nhựa + vành (từ KIT)','Mua sẵn (KIT)','Tâm X=−13 — nằm NGOÀI vách trái. Rộng tổng thực của robot: 292 mm.'],
+          ['Banh_P','Bánh chủ động phải Ø65','Truyền động','wheel','wheel',253,232,32.5,26,65,65,320,0,0,'Nhựa + vành (từ KIT)','Mua sẵn (KIT)','Tâm X=253 — nằm NGOÀI vách phải. Track 266 mm.'],
+          ['Caster','Bánh đa hướng Ø30','Truyền động','ball','black',120,70,15,30,30,30,0,-340,120,'Nhựa / thép (mua sẵn)','Mua sẵn','Tâm (120, 70, 15) — đã dời về sau khỏi rãnh con lăn trên đế; càng cao 5 mm.'],
+          ['Nong','Nòng súng PVC Ø50','Súng','tilt','pvc',120,252.1,168.3,50,89.6,167.6,-156,156,0,'Ống PVC','Mua sẵn + gia công','Dài 160 (130 về trước + 30 về sau chốt tại (265, 120)); lòng Ø46 danh nghĩa. Vẽ ở góc cất 75° — hộp bao (50 × 89,6 × 167,6) tính tới mép ống, đuôi nòng tới Y=296,9. Cổng nạp đáy Ø42 tại Y=250 khi nòng ngang.'],
+          ['Q03','Piston rỗng Ø43','Súng','tilt','petg',120,268.9,105.5,43,49,40,-156,156,120,'PETG in 3D','In 3D','Ø43 (dung sai −0,0/−0,5) × 30; gioăng O-ring/mút 1,5 mm → hở 0,25 mm/bên; nặng ≈ 20 g. Vẽ nghiêng cùng nòng ở 75°.','Ø43 × 30'],
+          ['Q04','Cò nhả (sear)','Súng','box','petg',120,272,108,20,15,12,-156,156,240,'PETG + chốt thép Ø4','In 3D','Mặt cò nghiêng 15° + con lăn tỳ Ø6 tại mặt tiếp xúc cam; cam S3 vấu 2 đẩy nhả chốt.'],
+          ['Q16','Ròng rọc đuôi nòng','Súng','cylX','petg',120,272,95,12,12,12,-156,156,300,'PETG in 3D','In 3D','Ø12 × 8, rãnh cáp sâu 2; cáp tời đổi hướng 90° từ ống dẫn ngoài nòng vào đuôi piston.','Ø12 × 8'],
+          ['Ong_cap','Ống dẫn cáp tời súng','Súng','box','steel',155,252,156,8,40,122,-80,156,140,'Ống nhựa Ø4 (mua sẵn)','Mua sẵn','Gắn ngoài thành nòng bên +X (X 151–159) bằng 2 kẹp Q30; cáp thép bọc Ø1,5 chạy trong ống — không xuyên qua lò xo.'],
+          ['Q05','Tang tời nạp lò xo','Súng','cylY','petg',95,232,217,20,25,20,180,0,380,'PETG in 3D','In 3D','Ø20 × 25 trên trục S4; r = 10 mm → mô-men nạp cần tối đa 3,26 kg·cm.'],
+          ['S1','Servo góc nòng','Súng','box','servoM',120,280,171.5,40,20,43,0,60,340,'Servo MG996R 180°','Mua sẵn','Mặt trước cột P08. Cần 3,00 kg·cm (cụm nòng 0,30 kg × tay đòn 100 mm); MG996R ≈ 10 kg·cm → biên 3,3×. SG90 không đủ.'],
+          ['S3','Servo cam 3 vấu','Súng','box','servoM',120,250,172,40,20,43,0,-60,380,'Servo MG996R 180°','Mua sẵn','Mặt sau cột P08 (xếp chồng đứng với S4). Cần 1,52 kg·cm theo mô hình nêm → biên 6,6×.'],
+          ['Q09','Cam trình tự 3 vấu','Súng','cylY','petg',120,235,171,36,8,36,0,-120,380,'PETG in 3D','In 3D','Đĩa Ø30 × 6 + 3 vấu ở 0° / 60° / 120° trên trục S3: mở cửa nạp → nhả cò → mở cửa máng. Hộp bao gồm vấu: 36 × 8 × 36.'],
+          ['S4','Servo tời nạp lò xo','Súng','box','servoM',95,250,217,40,20,43,120,0,380,'Servo MG996R 360°','Mua sẵn','Mặt sau cột P08, lệch trái (tâm X=95); quay liên tục, nạp piston tới nấc N1–N4 (N5 khóa, không dùng trong trận).'],
+          ['S2','Servo phân luồng','Súng','box','servoS',127,190,127,23,12,29,0,0,240,'Servo SG90 180°','Mua sẵn','Tâm (127, 190, 127), thân X 115–139 sát vách ngăn phía ngăn xanh; hở nắp 3,5 mm, hở đáy nòng 25 mm.'],
+          ['Q24','Cánh phân luồng','Súng','box','petg',115,205,125,35,35,40,60,0,240,'PETG in 3D','In 3D','Tấm thật 45 × 40 × 3 gắn trên trục S2, với tới Y=215 để gạt bóng; hộp bao trong mô hình kiểm chứng là thể tích quét của cánh khi quay.','45 × 40 × 3 (tấm thật)'],
+          ['S5','Servo chốt máng + kẹp cờ','Máng & cờ','box','servoS',120,45,330,23,12,29,80,-140,420,'Servo SG90 180°','Mua sẵn','Ở đầu tay đòn cờ. Đa năng: 30° nhả chốt máng R02, 90° mở kẹp cờ — hai việc không trùng thời điểm; biên mô-men ≥ 9×.'],
+          ['Q06','Ống giữ cờ Ø16','Máng & cờ','cylZ','petg',120,45,360,16,16,100,0,-140,420,'PETG in 3D','In 3D','Ngoài Ø16 / trong Ø13 × 100. Rãnh dọc 3 × 100 phía +X cho lá cờ trượt qua; đệm mút trong ống hạ cờ từ từ.'],
+          ['Cot_co','Cột cờ Ø10 × 140','Máng & cờ','cylZ','pole',120,45,380,10,10,140,0,-140,560,'Gỗ / nhựa (bộ cờ tự làm)','Tự làm','Đế cờ Ø30 với côn dẫn Ø30→Ø5 cao 40 gắn dưới đế (tự căn tâm vào lỗ). Đỉnh cờ Z=450 khi cất.'],
+          ['La_co','Lá cờ 90 × 60','Máng & cờ','box','flag',120,45,420,90,2,60,0,-140,640,'Vải / nhựa mỏng (tự làm)','Tự làm','Tỷ lệ 2:3 đúng luật; màu theo Liên minh — dùng nút “Cờ: đỏ → vàng” để đổi màu hiển thị.'],
+          ['R03','Tay đòn trượt cắm cờ — ray 3 tầng','Máng & cờ','box','petg',120,127.5,302.5,40,165,15,0,0,300,'Formex (tầng 1) + PETG (tầng 2–3)','CNC + in 3D','Hành trình 235 mm: ống cờ Y=45 khi cất → Y=−195 khi cắm (cách tâm lỗ giả định 5 mm); dài tổng khi vươn 498 mm ≤ 500. Đã bỏ phễu Q13. KHÔNG cắt ray trước khi đo núi thật (V-29).'],
+          ['R02','Máng trượt thả bóng xanh','Máng & cờ','box','formex',192,60,230,46,46,250,120,0,120,'Formex (3 tấm ghép)','Cắt CNC','Vẽ ở tư thế cất (gập đứng 90°, miệng Z≈355). Tiết diện trong 46 × 46, dài 250; khi vươn, miệng ra trước 190 mm (tổng 485 mm), bóng ra ≈ 0,5 m/s vào Rãnh 1–2.'],
+          ['R01','Rãnh dẫn cong J','Máng & cờ','box','formex',120,42,66,200,35,67,0,-260,140,'Formex','CNC + uốn nóng','Bán kính cong 60; dẫn bóng từ con lăn (Z=33) lên sàn khay (Z=100), khe hở 2 đầu ≤ 1 mm; khoét góc trái cho M3 + bánh răng.'],
+          ['Q15','Gờ chặn bóng cửa hút','Máng & cờ','box','petg',120,12.5,90,196,5,10,0,-260,0,'PETG in 3D','In 3D','Bắt vào mặt trong tấm trước P04 bằng 3 vít M3 — chống bóng lăn ngược ra khi robot lùi.'],
+          ['P11','Hộp nạp','Máng & cờ','box','mica',64,250,125,48,50,40,-40,120,200,'Mica trong','Cắt laser','Chỉ chứa 1 bóng/lần (bóng trong hộp chặn bóng sau ở cửa vào); cửa nạp 42 × 42; cửa trượt Q28 đóng/mở theo cam S3.'],
+          ['P13','Tấm đế gá mạch (tham số)','Điện tử','box','mica',120,150,51,160,140,5,0,160,0,'Mica','Cắt laser','Kích thước danh nghĩa theo mạch giả định 120 × 100; 2 lớp rãnh dài cho phép trượt ±15 mm cả 2 chiều. Không khoan lỗ cố định cho mạch trước khi có số đo thật (V-1).'],
+          ['ThingBot','Mạch ThingBot','Điện tử','box','pcb',120,150,65,120,100,25,0,160,80,'Mạch ThingBot (từ bộ KIT)','Mua sẵn (KIT)','Kích thước 120 × 100 × 25 là DANH NGHĨA — hãng chưa công bố số đo và vị trí lỗ (V-1). Đặt thấp trên đế P01 qua tấm P13 + trụ cách điện 6–8 mm. Cổng M1–M4, S1–S5, PS2, nguồn 5–9V đã kiểm chứng.'],
+          ['Pin','Khay pin 2×18650','Điện tử','box','pin',166,241,55,36,30,20,0,300,0,'Khay pin thương mại + 2 cell 18650','Mua sẵn','Đã xoay 90°: X 148–184, Y 226–256, Z 45–65 — dưới sàn khay, không xuyên sàn; cách cột P08 2 mm, cách module tời N10 4 mm. Đúng 02 cell nối tiếp (RE01).'],
+          ['TCS3200','Cảm biến màu TCS3200','Điện tử','box','tcs',225,200,120,10,28,28,200,0,120,'Module TCS3200 (GY-31)','Mua sẵn','Mắt ở X=220 nhìn ngang (−X) vào bóng; mắt–mặt bóng ≈ 30 mm, mắt–tâm bóng ≈ 50 mm. Đấu nối: S2→IO0, S3→IO1, OUT→IO4.'],
+          ['Q07','Gá cảm biến màu','Điện tử','box','petg',226,200,120,12,32,22,200,0,60,'PETG in 3D','In 3D','Khung chữ U ôm module TCS3200, bắt vào vách P03 bằng 2 vít M3. Kích thước kiểm chứng: 10 × 30 × 20 tại tâm (225, 200, 120).','10 × 30 × 20'],
+          ['RX_PS2','Receiver PS2','Điện tử','box','black',120,242,277.5,40,25,15,120,120,300,'Receiver PS2 (từ KIT)','Mua sẵn (KIT)','Đặt trên dầm P15 qua gá Q21; ăng-ten hướng lên, phía trên không có tấm kim loại che.'],
+          ['SW','Công tắc nguồn','Điện tử','box','black',120,290,110,20,5,20,0,280,0,'Công tắc (mua sẵn)','Mua sẵn','Gắn trong lỗ Ø12 trên tấm sau P05 tại (X=120, Z=110); dây pin (+) qua công tắc ngoài vào jack nguồn ThingBot.'],
+          ['R04','Cột leo ngoài','Leo','box','formex',203,276,215,54,40,320,160,120,0,'Formex 10 (4 tấm ghép hộp)','Cắt CNC','Hộp 54 × 40 × 320, lòng trong 34 × 20; vấu hãm trọng lực trên mặt trước sập vào răng cưa ống trong — không dùng lò xo.'],
+          ['R05','Cột leo trong','Leo','box','formex',203,276,220,32,18,330,240,120,0,'Formex 5 (4 tấm ghép hộp)','Cắt CNC','Hộp 32 × 18 × 330; răng cưa cách 12 mm trên mặt trước; thu gọn Z 55–385, vươn lên tới Z=665 khi leo.'],
+          ['Q10','Móc leo chữ J','Leo','box','steel',203,276,370,45,18,40,300,120,60,'Thép Ø6 uốn','Uốn nóng','Miệng chén rộng 45 mm, sâu 30; cửa trọng lực tự đóng sau khi xà lọt vào. Đo đường kính xà thật trước giải (V-8).'],
+          ['Q11','Con lăn trên xà Ø24','Leo','cylY','petg',203,276,368,24,10,24,280,120,140,'PETG in 3D','In 3D','Lăn trên xà trong lòng chén móc — liên minh đẩy robot dọc xà sang Khu Nước bằng lực nhỏ.'],
+          ['N10','Module tời leo (M4 + giảm tốc 8:1)','Leo','box','petg',208,240,77,40,20,45,160,220,0,'PETG + động cơ TT M4','In 3D + lắp ráp','Tang Ø20; mô-men ra 4,80 kg·cm @ 6V / 5,88 @ 7,4V (cần 3,08) — biên 1,56×/1,91×; tốc độ cáp 22,3 mm/s; 2 cáp Ø2 quấn ngược chiều (vươn cột / nâng thân).'],
+          ['Q14','Tay kéo xả cò','Leo','box','petg',120,278,120,10,20,5,-100,200,200,'PETG in 3D','In 3D','Nối vào đuôi cò Q04 bằng dây Ø1; thò ra ngoài tấm sau P05 qua rãnh 12 × 6 — kéo để xả lò xo khi tắt nguồn.'],
+          ['Q02a','Bát gá góc — đế trái-trước','Bát gá Q02','box','petg',15,15,40,25,25,25,-60,-200,0,'PETG in 3D','In 3D','Mỗi bát gá thật là 2 tấm 25 × 25 × 3 ghép chữ L; hộp bao 25 × 25 × 25 là hộp bao thô.'],
+          ['Q02b','Bát gá góc — đế phải-trước','Bát gá Q02','box','petg',225,15,40,25,25,25,60,-200,0,'PETG in 3D','In 3D','2 tấm 25 × 25 × 3 ghép chữ L.'],
+          ['Q02c','Bát gá góc — đế trái-sau','Bát gá Q02','box','petg',15,280,40,25,25,25,-60,200,0,'PETG in 3D','In 3D','2 tấm 25 × 25 × 3 ghép chữ L.'],
+          ['Q02d','Bát gá góc — đế phải-sau (lệch, tránh cột leo)','Bát gá Q02','box','petg',135,278,40,25,16,25,60,200,0,'PETG in 3D','In 3D','Dời vào X=135 để tránh cột leo R04.'],
+          ['Q02e','Bát gá góc — nắp trái-trước','Bát gá Q02','box','petg',15,15,147,25,25,25,-60,-200,300,'PETG in 3D','In 3D','Kê long đen 1 mm dưới bát gá góc nắp khi lắp (bóng hở nắp 1 mm).'],
+          ['Q02f','Bát gá góc — nắp phải-trước','Bát gá Q02','box','petg',225,15,147,25,25,25,60,-200,300,'PETG in 3D','In 3D','2 tấm 25 × 25 × 3 ghép chữ L.'],
+          ['Q02g','Bát gá góc — nắp trái-sau','Bát gá Q02','box','petg',15,280,147,25,25,25,-60,200,300,'PETG in 3D','In 3D','2 tấm 25 × 25 × 3 ghép chữ L.'],
+          ['Q02h','Bát gá góc — nắp phải-sau','Bát gá Q02','box','petg',165,280,147,25,25,25,60,200,300,'PETG in 3D','In 3D','Dời vào X=165 để tránh khe hở nắp / cột leo.'],
+          ['Q02i','Bát gá — đỡ sàn khay trái','Bát gá Q02','box','petg',60,150,92,25,25,16,0,0,60,'PETG in 3D','In 3D','Đỡ giữa sàn khay, bắt xuống đế P01.'],
+          ['Q02j','Bát gá — đỡ sàn khay phải','Bát gá Q02','box','petg',180,150,92,25,25,16,0,0,100,'PETG in 3D','In 3D','Đỡ giữa sàn khay, bắt xuống đế P01.'],
+          ['Q02k','Bát gá — đế cột súng trái','Bát gá Q02','box','petg',100,275,57,25,10,25,-60,0,300,'PETG in 3D','In 3D','Giữ chân cột súng P08 xuống đế (cột không còn “lơ lửng”).'],
+          ['Q02l','Bát gá — đế cột súng phải','Bát gá Q02','box','petg',140,275,57,25,10,25,90,0,300,'PETG in 3D','In 3D','Giữ chân cột súng P08 xuống đế.'],
+          ['Ball_cam1','Bóng cam 1','Bóng','ball','ballO',60,110,125,40,40,40,-60,-160,240,'Bóng bàn của BTC','BTC cấp','Tâm Z=125 trên sàn khay (đỉnh bóng 145 — nắp kê cao thêm 1 mm để không cọ). Cam = Điểm Cháy → súng bắn Khu Chữa Cháy.','Ø40'],
+          ['Ball_cam2','Bóng cam 2','Bóng','ball','ballO',60,150,125,40,40,40,-60,-160,305,'Bóng bàn của BTC','BTC cấp','Trong ngăn cam P06a.','Ø40'],
+          ['Ball_cam3','Bóng cam 3','Bóng','ball','ballO',60,190,125,40,40,40,-60,-160,370,'Bóng bàn của BTC','BTC cấp','Trong ngăn cam P06a.','Ø40'],
+          ['Ball_cam4','Bóng cam 4 (trong hộp nạp)','Bóng','ball','ballO',60,230,125,40,40,40,-60,-160,435,'Bóng bàn của BTC','BTC cấp','Quả đang chờ trong hộp nạp P11, sẵn sàng lăn qua cầu dẫn vào nòng.','Ø40'],
+          ['Ball_xanh1','Bóng xanh 1','Bóng','ball','ballG',170,110,125,40,40,40,60,-160,240,'Bóng bàn của BTC','BTC cấp','Xanh = Mầm Cây → máng R02 lên Rãnh 1–2, súng dốc lên Rãnh 3.','Ø40'],
+          ['Ball_xanh2','Bóng xanh 2','Bóng','ball','ballG',170,150,125,40,40,40,60,-160,305,'Bóng bàn của BTC','BTC cấp','Trong ngăn xanh P06b.','Ø40'],
+          ['Ball_xanh3','Bóng xanh 3','Bóng','ball','ballG',170,190,125,40,40,40,60,-160,370,'Bóng bàn của BTC','BTC cấp','Trong ngăn xanh P06b.','Ø40'],
+          ['Ball_xanh4','Bóng xanh 4','Bóng','ball','ballG',170,230,125,40,40,40,60,-160,435,'Bóng bàn của BTC','BTC cấp','Trong ngăn xanh P06b.','Ø40'],
+          ['Q17a','Gối kê sàn khay (trước, trái)','Mảnh nhỏ','box','petg',30,60,97.5,20,15,5,0,0,120,'PETG in 3D','In 3D','Kê đầu trước sàn P06a để sàn nghiêng 3°.'],
+          ['Q17b','Gối kê sàn khay (trước, phải)','Mảnh nhỏ','box','petg',90,60,97.5,20,15,5,0,0,120,'PETG in 3D','In 3D','Kê đầu trước sàn P06a.'],
+          ['Q17c','Gối kê sàn khay (sau, trái)','Mảnh nhỏ','box','petg',140,255,97.5,20,15,5,0,0,160,'PETG in 3D','In 3D','Kê đầu sau sàn P06b để sàn nghiêng 3° ngược lại.'],
+          ['Q17d','Gối kê sàn khay (sau, phải)','Mảnh nhỏ','box','petg',210,255,97.5,20,15,5,0,0,160,'PETG in 3D','In 3D','Kê đầu sau sàn P06b.'],
+          ['Q18a','Bản lề nắp khay (trái)','Mảnh nhỏ','box','steel',60,150,147.5,20,15,3,0,0,200,'Thép (mua sẵn)','Mua sẵn','Bản lề lá 20 × 15 nối nắp khay P07B với nắp sau — mở nắp bằng tay ≤ 5 s (R10).'],
+          ['Q18b','Bản lề nắp khay (phải)','Mảnh nhỏ','box','steel',180,150,147.5,20,15,3,0,0,200,'Thép (mua sẵn)','Mua sẵn','Như Q18a.'],
+          ['Q21','Gá receiver PS2','Mảnh nhỏ','box','petg',120,242,277.5,44,29,17,120,120,300,'PETG in 3D','In 3D','Khay chữ U ôm receiver, bắt lên dầm P15. Kích thước kiểm chứng: 40 × 25 × 15 (cùng hộp bao với RX_PS2).','40 × 25 × 15'],
+          ['Q22','Cầu dẫn nạp','Mảnh nhỏ','box','petg',120,278,101,50,16,3,-156,156,0,'PETG in 3D','In 3D','Bắt cứng vào nòng, quay cùng nòng; mặt cầu dốc 5 mm hạ tâm bóng từ 125 (khay) xuống 120 (cổng nạp nòng).'],
+          ['Q23','Gá servo S2','Mảnh nhỏ','box','petg',127,190,127,27,16,34,0,0,240,'PETG in 3D','In 3D','Gá chữ L: cánh ngang bắt vào vách ngăn P12, cánh đứng ôm thân SG90. Kích thước kiểm chứng: 23 × 12 × 30.','23 × 12 × 30'],
+          ['Q27','Gá động cơ M3','Mảnh nhỏ','box','petg',33,42,59,22,37,10,-160,-260,0,'PETG in 3D','In 3D','Gá chữ L giữ M3 vào vách P02 (2 vít M3). Cùng hộp bao với M3.'],
+          ['Q28','Cửa trượt hộp nạp','Mảnh nhỏ','box','petg',88,250,125,3,46,44,-40,120,200,'PETG in 3D','In 3D','Trượt theo Y trong rãnh trên tường hộp P11; dây kéo từ cam S3 vấu 1.'],
+          ['Q29','Tai nòng (lugs) ×2','Mảnh nhỏ','box','petg',120,265,120,60,10,20,-156,156,0,'PETG in 3D','In 3D','2 tai 2 bên nòng tại chốt (265, 120) — nối tay đòn servo S1 chỉnh góc nòng.'],
+          ['Q30','Kẹp dây ×2','Mảnh nhỏ','box','petg',120,290,100,20,5,10,0,280,0,'PETG in 3D','In 3D','Giữ ống dẫn cáp tời vào thành nòng tại Y=200/280 (vẽ gộp tại 1 vị trí đại diện).'],
+          ['Q31','Tai cò (sear ears) ×2','Mảnh nhỏ','box','petg',120,272,108,20,15,5,-156,156,240,'PETG in 3D','In 3D','2 tai giữ trục xoay của cò Q04 trên cột P08.'],
+          ['Q32','Gờ chặn miệng máng','Mảnh nhỏ','box','petg',192,60,95,46,5,5,120,0,120,'PETG in 3D','In 3D','Ở đầu miệng máng R02 — chống bóng lăn ngược khỏi máng.'],
+          ['Q33','Gá servo S5','Mảnh nhỏ','box','petg',120,45,330,27,16,12,80,-140,420,'PETG in 3D','In 3D','Giữ S5 ở đầu tầng 3 của tay đòn cờ. Kích thước kiểm chứng: 23 × 12 × 10.','23 × 12 × 10'],
+          ['Q34','Tay kẹp cờ','Mảnh nhỏ','box','petg',120,45,340,20,10,15,80,-140,420,'PETG in 3D','In 3D','Gắn tai servo S5, kẹp giữ cột cờ khi robot chạy; mở 90° để cờ hạ vào lỗ.'],
+          ['Q37','Đế chân trụ cờ','Mảnh nhỏ','box','petg',120,40,147.5,40,30,5,0,0,200,'PETG in 3D','In 3D','Bắt lên nắp P07B (4 vít M3), đỡ chân trụ P16.'],
+          ['Q38','Đệm kê dầm cờ','Mảnh nhỏ','box','petg',120,262,250,20,10,10,0,140,320,'PETG in 3D','In 3D','Giữa đỉnh cột P08 (Z=245) và dầm P15 — 2 vít M3 đứng tại X=115/125.'],
+          ['Q39','Que dò lỗ','Mảnh nhỏ','cylZ','steel',135,45,245,3,3,100,0,-140,420,'Thép Ø3','Mua sẵn','Treo ở đầu tay đòn R03, cách trục ống cờ 15 mm về +X; đầu dưới Z=195 khi cất. Que tụt 45 mm khi gặp miệng lỗ → xác nhận ống đã trên lỗ ±5 mm trước khi thả cờ.','Ø3 × 100']
+        ];
+        var INFO = {};
+        PARTS.forEach(function(r){ INFO[r[0]] = { code:r[0], name:r[1], group:r[2], shape:r[3], mat:r[4],
+          c:[r[5],r[6],r[7]], s:[r[8],r[9],r[10]], d:[r[11],r[12],r[13]], matLabel:r[14], fab:r[15], note:r[16], dsize:r[17] }; });
+
+        var DEFAULT_INFO = '<div class="dim">Toàn bộ robot v2 — 292 × 296,9 × 450 mm</div>' +
+          '<div class="row"><span>Cấu hình</span><b>A — súng + leo đầy đủ</b></div>' +
+          '<div class="row"><span>Số mảnh mô hình</span><b>82 chính + 20 mảnh nhỏ</b></div>' +
+          '<div class="row"><span>Khối lượng / trọng tâm</span><b class="mono">3,08 kg · (118, 184, 129)</b></div>' +
+          '<div class="row"><span>Tấm Formex (cắt CNC)</span><b><span class="thick">10 mm</span></b></div>' +
+          '<div class="row"><span>Mica (cắt laser)</span><b><span class="thick">5 mm</span></b></div>' +
+          '<div class="row"><span>Dung sai chung</span><b>ISO 2768-m · khe hở ≥ 1 mm</b></div>' +
+          '<p style="margin:8px 0 0">Kéo thanh <b>Phân rã</b> rồi bấm vào một mảnh (hoặc chọn trong danh sách) để xem thông số chính xác của nó. Kiểm chứng hộp bao: lắp ráp 0 cặp chồng lấn · phân rã 100% mọi cặp cách nhau ≥ 20 mm.</p>';
+
+        /* ---------- Dựng cảnh 3D ---------- */
+        function V(x, y, z){ return new THREE.Vector3(x - 120, z, 150 - y); }
+        function D(dx, dy, dz){ return new THREE.Vector3(dx, dz, -dy); }
+        var scene, camera, renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+        } catch(e){
+          fallback.style.display = 'flex';
+          infoBox.innerHTML = DEFAULT_INFO;
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        stage.appendChild(renderer.domElement);
+        var canvas = renderer.domElement;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(40, 1, 10, 8000);
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x445055, 0.95));
+        var sun = new THREE.DirectionalLight(0xffffff, 0.8);
+        sun.position.set(320, 520, 260);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(2048, 2048);
+        sun.shadow.camera.left = -900; sun.shadow.camera.right = 900;
+        sun.shadow.camera.top = 900; sun.shadow.camera.bottom = -900;
+        sun.shadow.camera.near = 50; sun.shadow.camera.far = 3200;
+        scene.add(sun);
+        var fill = new THREE.DirectionalLight(0xdfeaf2, 0.3);
+        fill.position.set(-280, 200, -260);
+        scene.add(fill);
+
+        var ground = new THREE.Mesh(new THREE.PlaneGeometry(2600, 2600), new THREE.ShadowMaterial({ opacity: 0.16 }));
+        ground.rotation.x = -Math.PI / 2; ground.position.y = 0; ground.receiveShadow = true;
+        scene.add(ground);
+        var grid = new THREE.GridHelper(1200, 24, 0x9aa39c, 0x9aa39c);
+        grid.material.transparent = true; grid.material.opacity = 0.3;
+        grid.position.y = 0.5;
+        scene.add(grid);
+        /* gốc tọa độ (0,0,0) */
+        var originDot = new THREE.Mesh(new THREE.SphereGeometry(4, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        originDot.position.copy(V(0, 0, 2));
+        scene.add(originDot);
+
+        /* Màu vật liệu theo đặc tả 3D v2 §2.4 */
+        var MATDEF = {
+          formex:{ c:0x7fb3d5, rough:0.8 }, mica:{ c:0xa9dfbf, rough:0.3, transp:true, op:0.55 },
+          petg:{ c:0xf5cba7, rough:0.9 }, steel:{ c:0x7f8c8d, rough:0.3, metal:0.8 },
+          pvc:{ c:0xfdfefe, rough:0.6 }, tt:{ c:0xf1c40f, rough:0.8 },
+          servoM:{ c:0x2471a3, rough:0.7 }, servoS:{ c:0x5dade2, rough:0.7 },
+          pcb:{ c:0x1e8449, rough:0.7 }, pin:{ c:0x2e86c1, rough:0.6 },
+          tcs:{ c:0xc0392b, rough:0.6 }, black:{ c:0x1c1c1c, rough:0.85 },
+          roller:{ c:0x5d6d7e, rough:0.9 }, ballO:{ c:0xff7f00, rough:0.4 },
+          ballG:{ c:0x00c853, rough:0.4 }, flag:{ c:0xe53935, rough:0.9 },
+          pole:{ c:0x8d6e63, rough:0.8 }
+        };
+        function makeMat(key){
+          var d = MATDEF[key] || MATDEF.petc || MATDEF.petg;
+          return new THREE.MeshStandardMaterial({ color:d.c, roughness:d.rough, metalness:d.metal || 0,
+            transparent:!!d.transp, opacity:d.op != null ? d.op : 1, depthWrite: d.transp ? false : true });
+        }
+        function boxMesh(sx, sy, sz, mat){ /* kích thước thiết kế X × Y × Z → three (X, Z, Y) */
+          var m = new THREE.Mesh(new THREE.BoxGeometry(sx, sz, sy), mat);
+          m.castShadow = true; return m;
+        }
+        function cylMesh(axis, r, len, mat){
+          var g = new THREE.CylinderGeometry(r, r, len, 28);
+          if(axis === 'Z') g.rotateX(0); /* three Y = design Z: giữ nguyên */
+          if(axis === 'X') g.rotateZ(Math.PI / 2);
+          if(axis === 'Y') g.rotateX(Math.PI / 2);
+          var m = new THREE.Mesh(g, mat); m.castShadow = true; return m;
+        }
+
+        var parts = [];
+        var flagMesh = null;
+        PARTS.forEach(function(r){
+          var inf = INFO[r[0]];
+          var g = new THREE.Group();
+          g.position.copy(V(inf.c[0], inf.c[1], inf.c[2]));
+          g.userData.code = inf.code;
+          scene.add(g);
+          var mesh;
+          if(inf.shape === 'box'){
+            mesh = boxMesh(inf.s[0], inf.s[1], inf.s[2], makeMat(inf.mat));
+            g.add(mesh);
+            var e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 32),
+              new THREE.LineBasicMaterial({ color:0x3c4650, transparent:true, opacity:0.35 }));
+            mesh.add(e);
+          } else if(inf.shape === 'cylX'){
+            mesh = cylMesh('X', inf.s[1] / 2, inf.s[0], makeMat(inf.mat)); g.add(mesh);
+          } else if(inf.shape === 'cylY'){
+            mesh = cylMesh('Y', inf.s[0] / 2, inf.s[1], makeMat(inf.mat)); g.add(mesh);
+          } else if(inf.shape === 'cylZ'){
+            mesh = cylMesh('Z', inf.s[0] / 2, inf.s[2], makeMat(inf.mat)); g.add(mesh);
+          } else if(inf.shape === 'ball'){
+            mesh = new THREE.Mesh(new THREE.SphereGeometry(inf.s[0] / 2, 24, 18), makeMat(inf.mat));
+            mesh.castShadow = true; g.add(mesh);
+          } else if(inf.shape === 'wheel'){
+            var tire = cylMesh('X', 32.5, inf.s[0], makeMat('black')); g.add(tire);
+            var hub = cylMesh('X', 12, inf.s[0] + 4, makeMat('tt')); g.add(hub);
+            mesh = tire;
+          } else if(inf.shape === 'tilt'){
+            var isPiston = inf.code === 'Q03';
+            mesh = new THREE.Mesh(new THREE.CylinderGeometry(isPiston ? 21.5 : 25, isPiston ? 21.5 : 25, isPiston ? 30 : 160, 28), makeMat(inf.mat));
+            mesh.rotation.x = Math.PI / 12; /* trục nòng ở góc cất 75° */
+            mesh.castShadow = true; g.add(mesh);
+          }
+          g.traverse(function(o){ if(o.isMesh) o.userData.code = inf.code; });
+          if(inf.code === 'La_co') flagMesh = mesh;
+          parts.push({ code:inf.code, group:g, base:V(inf.c[0], inf.c[1], inf.c[2]), off:D(inf.d[0], inf.d[1], inf.d[2]) });
+        });
+        var byCode = {};
+        parts.forEach(function(p){ byCode[p.code] = p; });
+
+        /* ---------- Đường kích thước tổng 292 × 296,9 × 450 ---------- */
+        var dims = new THREE.Group();
+        var dimMat = new THREE.LineBasicMaterial({ color: 0xd0541e });
+        function dimLine(a, b){ dims.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), dimMat)); }
+        dimLine(new THREE.Vector3(-146, 3, 176), new THREE.Vector3(146, 3, 176));
+        dimLine(new THREE.Vector3(-146, 3, 163), new THREE.Vector3(-146, 3, 189));
+        dimLine(new THREE.Vector3(146, 3, 163), new THREE.Vector3(146, 3, 189));
+        dimLine(new THREE.Vector3(176, 3, 150), new THREE.Vector3(176, 3, -147));
+        dimLine(new THREE.Vector3(163, 3, 150), new THREE.Vector3(189, 3, 150));
+        dimLine(new THREE.Vector3(163, 3, -147), new THREE.Vector3(189, 3, -147));
+        dimLine(new THREE.Vector3(-176, 0, -160), new THREE.Vector3(-176, 450, -160));
+        dimLine(new THREE.Vector3(-189, 450, -160), new THREE.Vector3(-163, 450, -160));
+        dimLine(new THREE.Vector3(-189, 0, -160), new THREE.Vector3(-163, 0, -160));
+        function makeLabel(text, x, y, z){
+          var c = document.createElement('canvas'); c.width = 384; c.height = 112;
+          var ctx = c.getContext('2d');
+          ctx.font = '600 54px "IBM Plex Mono", monospace';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#d0541e';
+          ctx.fillText(text, 192, 58);
+          var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+          sp.scale.set(118, 34, 1); sp.position.set(x, y, z);
+          dims.add(sp);
+        }
+        makeLabel('292 mm', 0, 24, 190);
+        makeLabel('296,9 mm', 188, 24, 0);
+        makeLabel('450 mm', -182, 470, -160);
+        scene.add(dims);
+
+        /* ---------- Điều khiển: xoay / phóng to / chọn mảnh ---------- */
+        var target3 = new THREE.Vector3(0, 150, 0);
+        var sph = { r: 860, theta: 0.68, phi: 1.02 };
+        function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+        function applyCam(){
+          var sp = Math.sin(sph.phi);
+          camera.position.set(
+            target3.x + sph.r * sp * Math.sin(sph.theta),
+            target3.y + sph.r * Math.cos(sph.phi),
+            target3.z + sph.r * sp * Math.cos(sph.theta));
+          camera.lookAt(target3);
+        }
+        var pointers = {}, downX = 0, downY = 0;
+        canvas.addEventListener('pointerdown', function(e){
+          pointers[e.pointerId] = { x:e.clientX, y:e.clientY };
+          downX = e.clientX; downY = e.clientY;
+          try { canvas.setPointerCapture(e.pointerId); } catch(err){}
+        });
+        canvas.addEventListener('pointermove', function(e){
+          hoverEvt = e; hoverDirty = true;
+          var prev = pointers[e.pointerId]; if(!prev) return;
+          var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+          pointers[e.pointerId] = { x:e.clientX, y:e.clientY };
+          var ids = Object.keys(pointers);
+          if(ids.length === 1){
+            sph.theta -= dx * 0.0055;
+            sph.phi = clamp(sph.phi - dy * 0.0055, 0.15, 1.52);
+          } else if(ids.length === 2){
+            var other = pointers[ids[0] === String(e.pointerId) ? ids[1] : ids[0]];
+            var d0 = Math.hypot(prev.x - other.x, prev.y - other.y);
+            var d1 = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+            if(d0 > 0) sph.r = clamp(sph.r * d0 / d1, 340, 2200);
+          }
+        });
+        function endPointer(e){
+          var wasSingle = Object.keys(pointers).length === 1 && pointers[e.pointerId];
+          delete pointers[e.pointerId];
+          if(wasSingle && Math.hypot(e.clientX - downX, e.clientY - downY) < 6) pick(e);
+        }
+        canvas.addEventListener('pointerup', endPointer);
+        canvas.addEventListener('pointercancel', function(e){ delete pointers[e.pointerId]; });
+        canvas.addEventListener('pointerleave', function(){ hovered = null; refreshHi(); hideTip(); });
+        canvas.addEventListener('wheel', function(e){
+          e.preventDefault();
+          sph.r = clamp(sph.r * (1 + e.deltaY * 0.001), 340, 2200);
+        }, { passive:false });
+
+        var ray = new THREE.Raycaster(), mouseV = new THREE.Vector2();
+        var allMeshes = [];
+        parts.forEach(function(p){ p.group.traverse(function(o){ if(o.isMesh) allMeshes.push(o); }); });
+        function castAt(e){
+          var rect = canvas.getBoundingClientRect();
+          mouseV.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          mouseV.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          ray.setFromCamera(mouseV, camera);
+          var hits = ray.intersectObjects(allMeshes, false);
+          for(var i = 0; i < hits.length; i++){
+            var code = hits[i].object.userData.code;
+            if(code && byCode[code] && byCode[code].group.visible) return code;
+          }
+          return null;
+        }
+        function pick(e){ selectPart(castAt(e)); }
+
+        /* ---------- Tô sáng + tooltip 1 dòng + panel thông số ---------- */
+        var selected = null, hovered = null, hoverEvt = null, hoverDirty = false;
+        function refreshHi(){
+          parts.forEach(function(p){
+            var mode = (selected && p.code === selected) ? 2 : (hovered && p.code === hovered) ? 1 : 0;
+            p.group.traverse(function(o){
+              if(o.isMesh && o.material && o.material.emissive){
+                o.material.emissive.setHex(mode === 2 ? 0xa83c08 : mode === 1 ? 0x64460f : 0x000000);
+                o.material.emissiveIntensity = mode === 2 ? 0.5 : mode === 1 ? 0.45 : 0;
+              }
+            });
+          });
+          canvas.style.cursor = hovered ? 'pointer' : '';
+        }
+        function hideTip(){ if(tip) tip.style.opacity = '0'; }
+        function showTip(e, code){
+          if(!tip || !INFO[code]) return;
+          var rect = stage.getBoundingClientRect();
+          tip.textContent = INFO[code].code + ' · ' + INFO[code].name;
+          tip.style.left = Math.min(e.clientX - rect.left + 14, rect.width - 200) + 'px';
+          tip.style.top = Math.max(e.clientY - rect.top - 30, 6) + 'px';
+          tip.style.opacity = '1';
+        }
+        var selectEl = document.getElementById('simSelect');
+        function fmt(n){ return String(n).replace('.', ','); }
+        function selectPart(code){
+          selected = code;
+          refreshHi();
+          if(selectEl) selectEl.value = code || '';
+          var hideBtn = document.getElementById('simHide');
+          if(hideBtn) hideBtn.setAttribute('aria-pressed', 'false');
+          if(!code || !INFO[code]){ infoBox.innerHTML = DEFAULT_INFO; return; }
+          var inf = INFO[code];
+          if(byCode[code]) byCode[code].group.visible = true;
+          var h = '<div class="dim">' + inf.code + ' — ' + inf.name + '</div>';
+          h += '<div class="row"><span>Nhóm</span><b>' + inf.group + '</b></div>';
+          h += '<div class="row"><span>Vật liệu</span><b>' + inf.matLabel + '</b></div>';
+          h += '<div class="row"><span>Chế tạo</span><b>' + inf.fab + '</b></div>';
+          h += '<div class="row"><span>Kích thước (X×Y×Z)</span><b class="mono">' + (inf.dsize || (fmt(inf.s[0]) + ' × ' + fmt(inf.s[1]) + ' × ' + fmt(inf.s[2]))) + ' mm</b></div>';
+          h += '<div class="row"><span>Tâm (X, Y, Z)</span><b class="mono">(' + fmt(inf.c[0]) + ', ' + fmt(inf.c[1]) + ', ' + fmt(inf.c[2]) + ')</b></div>';
+          h += '<div class="row"><span>Vector phân rã Δ</span><b class="mono">(' + inf.d[0] + ', ' + inf.d[1] + ', ' + inf.d[2] + ')</b></div>';
+          h += '<div class="row"><span>Dung sai</span><b>ISO 2768-m · khe hở ≥ 1 mm</b></div>';
+          if(inf.note) h += '<p style="margin:8px 0 0">' + inf.note + '</p>';
+          infoBox.innerHTML = h;
+        }
+        /* Danh sách chọn mảnh theo nhóm */
+        if(selectEl){
+          var groups = [];
+          PARTS.forEach(function(r){ if(groups.indexOf(r[2]) < 0) groups.push(r[2]); });
+          var html = '<option value="">— Chọn mảnh theo mã —</option>';
+          groups.forEach(function(gr){
+            html += '<optgroup label="' + gr + '">';
+            PARTS.forEach(function(r){ if(r[2] === gr) html += '<option value="' + r[0] + '">' + r[0] + ' · ' + r[1] + '</option>'; });
+            html += '</optgroup>';
+          });
+          selectEl.innerHTML = html;
+          selectEl.addEventListener('change', function(){ selectPart(selectEl.value || null); });
+        }
+        var ORDER = PARTS.map(function(r){ return r[0]; });
+        function stepPart(dir){
+          var i = selected ? ORDER.indexOf(selected) : -1;
+          i = (i + dir + ORDER.length) % ORDER.length;
+          selectPart(ORDER[i]);
+        }
+        document.getElementById('simPrev').addEventListener('click', function(){ stepPart(-1); });
+        document.getElementById('simNext').addEventListener('click', function(){ stepPart(1); });
+        document.getElementById('simHide').addEventListener('click', function(){
+          if(!selected || !byCode[selected]) return;
+          var g = byCode[selected].group;
+          g.visible = !g.visible;
+          this.setAttribute('aria-pressed', g.visible ? 'false' : 'true');
+        });
+        infoBox.innerHTML = DEFAULT_INFO;
+
+        /* ---------- Phân rã + công tắc hiển thị ---------- */
+        var range = document.getElementById('simRange');
+        var pct = document.getElementById('simPct');
+        var explodeTarget = 0, explodeCur = 0;
+        function setExplode(v){
+          explodeTarget = clamp(v, 0, 1);
+          range.value = Math.round(explodeTarget * 100);
+          pct.textContent = Math.round(explodeTarget * 100) + '%';
+        }
+        range.addEventListener('input', function(){ setExplode(range.value / 100); });
+        document.getElementById('simExplode').addEventListener('click', function(){ setExplode(1); });
+        document.getElementById('simAssemble').addEventListener('click', function(){ setExplode(0); });
+        document.getElementById('simHalf').addEventListener('click', function(){ setExplode(0.5); });
+
+        var autoRot = false;
+        var rotBtn = document.getElementById('simRotate');
+        if(REDUCED){ rotBtn.disabled = true; rotBtn.title = 'Đã tắt do cài đặt giảm chuyển động của trình duyệt'; }
+        rotBtn.addEventListener('click', function(){
+          if(REDUCED) return;
+          autoRot = !autoRot;
+          rotBtn.setAttribute('aria-pressed', autoRot ? 'true' : 'false');
+        });
+        var dimBtn = document.getElementById('simDims');
+        dimBtn.addEventListener('click', function(){
+          dims.visible = !dims.visible;
+          dimBtn.setAttribute('aria-pressed', dims.visible ? 'true' : 'false');
+        });
+        var gridBtn = document.getElementById('simGrid');
+        gridBtn.addEventListener('click', function(){
+          grid.visible = !grid.visible;
+          gridBtn.setAttribute('aria-pressed', grid.visible ? 'true' : 'false');
+        });
+        var flagBtn = document.getElementById('simFlag');
+        flagBtn.addEventListener('click', function(){
+          if(!flagMesh) return;
+          var yellow = flagBtn.getAttribute('aria-pressed') === 'true';
+          flagMesh.material.color.setHex(yellow ? 0xe53935 : 0xfdd835);
+          flagBtn.setAttribute('aria-pressed', yellow ? 'false' : 'true');
+          flagBtn.textContent = yellow ? 'Cờ: đỏ → vàng' : 'Cờ: vàng → đỏ';
+        });
+
+        /* ---------- Vòng lặp vẽ ---------- */
+        function resize(){
+          var w = stage.clientWidth, h = stage.clientHeight;
+          if(!w || !h) return;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        var stageVisible = true;
+        if('IntersectionObserver' in window){
+          new IntersectionObserver(function(en){ stageVisible = en[0].isIntersecting; }, { threshold: 0.02 }).observe(stage);
+        }
+        var tmp = new THREE.Vector3();
+        function animate(){
+          requestAnimationFrame(animate);
+          if(!stageVisible) return;
+          if(autoRot) sph.theta += 0.004;
+          explodeCur += (explodeTarget - explodeCur) * (REDUCED ? 1 : 0.13);
+          if(Math.abs(explodeTarget - explodeCur) < 0.001) explodeCur = explodeTarget;
+          parts.forEach(function(p){
+            tmp.copy(p.off).multiplyScalar(explodeCur);
+            p.group.position.copy(p.base).add(tmp);
+          });
+          if(hoverDirty && hoverEvt){
+            hoverDirty = false;
+            var code = Object.keys(pointers).length ? null : castAt(hoverEvt);
+            if(code !== hovered){ hovered = code; refreshHi(); }
+            if(hovered) showTip(hoverEvt, hovered); else hideTip();
+          }
+          applyCam();
+          renderer.render(scene, camera);
+        }
+        animate();
+      })();
+    </script>
+  </body>
+</html>
