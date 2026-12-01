@@ -39,9 +39,12 @@
    (bài học v2: script tự kiểm chứng báo giả; v3: 59 vi phạm chỉ lộ khi
    quét độc lập, kể cả vị trí trung gian của thanh phân rã).
 3. Mi na tổng hợp: bảng P0/P1/P2, verdict từng mặt, verdict chung.
-4. Báo ông chủ. Nếu CHƯA ĐẠT: Mi na mở Issue lệnh cải tiến trong repo của
-   bot đó (ghi rõ thông số lệch, yêu cầu sửa, hạn sửa) và ghi vào không
-   gian quản lý (mục Lệnh cải tiến).
+4. Báo ông chủ. Nếu CHƯA ĐẠT: Mi na viết file lệnh cải tiến
+   (`docs/lenh-cai-tien-NN.md`, ghi rõ thông số lệch, yêu cầu sửa, hạn sửa)
+   và đẩy thẳng lên git repo của bot đó, đồng thời ghi vào không gian quản
+   lý (mục Lệnh cải tiến). Ông chủ chỉ cần dán 1 lệnh ngắn vào Studio
+   ("Đọc và làm theo docs/lenh-cai-tien-NN.md, sửa xong commit + push") —
+   không cần mở Issue, vì Studio đọc file trong repo chắc chắn hơn đọc Issue.
 5. Studio sửa và giao lại → thẩm định vòng tiếp theo cho tới khi ĐẠT.
 
 ## Bài học v1–v3 áp dụng thẳng vào hội đồng này
