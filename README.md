@@ -71,7 +71,7 @@ sau đó `vercel --prod` để triển khai bản production.
   `docs/report_v3.md`, `docs/3d-model-spec_v3.md`.
 - **Hướng dẫn cho GG Studio:** `docs/HUONG_DAN_GG_STUDIO.md` — studio vẽ
   3 mẫu mới theo brief (brief từng mẫu trong `docs/concepts_3_mau.md`
-  sắp bổ sung).
+  đã bổ sung 1/12 — mẫu chính C, dự phòng B, mẫu thứ ba A).
 - **V-1:** kích thước mạch ThingBot chưa có ở bất kỳ nguồn công khai nào —
   gá mạch giữ dạng rãnh điều chỉnh; liên hệ ThingEdu 037 212 1543 /
   anh.vungoc@rogo.com.vn để xin bản vẽ hoặc file STEP.

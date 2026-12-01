@@ -59,5 +59,5 @@
 - `docs/report_v2.md`, `docs/3d-model-spec_v2.md` — thiết kế v2 (CHƯA ĐẠT).
 - `docs/report_v3.md`, `docs/3d-model-spec_v3.md` — thiết kế v3 (CHƯA ĐẠT,
   bbcheck FAIL 59 vi phạm).
-- `docs/concepts_3_mau.md` — (sắp có) 3 mẫu ý tưởng + brief từng mẫu.
+- `docs/concepts_3_mau.md` — 3 mẫu ý tưởng + brief từng mẫu (đã chốt 1/12).
 - `vercel.json` — cấu hình triển khai tĩnh (Vercel, thư mục gốc).
